@@ -130,12 +130,13 @@
             <table class="entry-table" role="presentation"><tbody>
     <tr id="research-ftd">
       <td>
-        <div class="one">
+        <div class="one animated-teaser">
           <div class="two">
             <a href="images/fine-tuning-drift-teaser.webp" target="_blank" rel="noopener noreferrer">
-              <img src="images/fine-tuning-drift-teaser.webp" alt="Comparison of behavior cloning fine-tuning with and without Base Action-Field Regularization for controlling policy drift" class="teaser-image" loading="lazy">
+              <img id="bafr-teaser-image" src="images/fine-tuning-drift-teaser.webp" data-animated-src="images/bafr-milk.gif" data-static-src="images/fine-tuning-drift-teaser.webp" alt="After the milk moves, BC reaches for its old spot. BAFR puts the milk in the basket." class="teaser-image" width="528" height="538" loading="lazy">
             </a>
           </div>
+          <button class="teaser-toggle" type="button" aria-controls="bafr-teaser-image" hidden>Play</button>
         </div>
       </td>
       <td>
@@ -159,12 +160,13 @@
     </tr>
               <tr id="research-one-shot-teaching">
                 <td>
-                  <div class="one">
+                  <div class="one animated-teaser">
                     <div class="two">
                       <a href="images/rtgr-teaser.webp" target="_blank" rel="noopener noreferrer">
-                        <img src="images/rtgr-teaser.webp" alt="RTGR overview: a robot requests human guidance after a failure, then corrects and reuses the skill." class="teaser-image" width="1497" height="684" loading="lazy">
+                        <img id="rtgr-teaser-image" src="images/rtgr-teaser.webp" data-animated-src="images/rtgr-drawer.gif" data-static-src="images/rtgr-teaser.webp" alt="A robot requests help opening a drawer, learns from a demonstration, and reuses the skill in a new layout." class="teaser-image" width="432" height="382" loading="lazy">
                       </a>
                     </div>
+                    <button class="teaser-toggle" type="button" aria-controls="rtgr-teaser-image" hidden>Play</button>
                   </div>
                 </td>
                 <td>
@@ -669,25 +671,28 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
     </main>
     <script>
       (function() {
-        // Respect motion preferences and allow the repeating teaser to be stopped.
-        const teaserImage = document.getElementById('lacd-teaser-image');
-        const teaserToggle = document.querySelector('.teaser-toggle');
+        // Each thumbnail plays independently; links to full paper figures stay fixed.
         const teaserMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let teaserPlaying = false;
+        document.querySelectorAll('.teaser-toggle').forEach(toggle => {
+          const image = document.getElementById(toggle.getAttribute('aria-controls'));
+          const link = image.closest('a');
+          const linkFollowsAnimation = link.getAttribute('href') === image.dataset.animatedSrc;
+          let playing = false;
 
-        function setTeaserPlaying(playing) {
-          teaserPlaying = playing;
-          teaserImage.src = playing ? teaserImage.dataset.animatedSrc : teaserImage.dataset.staticSrc;
-          teaserImage.closest('a').href = teaserImage.src;
-          teaserToggle.textContent = playing ? 'Pause' : 'Play';
-          teaserToggle.setAttribute('aria-label', playing ? 'Pause teaser animation' : 'Play teaser animation');
-        }
+          function setPlaying(enabled) {
+            playing = enabled;
+            image.src = playing ? image.dataset.animatedSrc : image.dataset.staticSrc;
+            if (linkFollowsAnimation) link.href = image.src;
+            toggle.textContent = playing ? 'Pause' : 'Play';
+            toggle.setAttribute('aria-label', toggle.textContent + ' teaser animation');
+          }
 
-        teaserToggle.hidden = false;
-        setTeaserPlaying(!teaserMotionPreference.matches);
-        teaserToggle.addEventListener('click', () => setTeaserPlaying(!teaserPlaying));
-        teaserMotionPreference.addEventListener('change', event => {
-          if (event.matches) setTeaserPlaying(false);
+          toggle.hidden = false;
+          setPlaying(!teaserMotionPreference.matches);
+          toggle.addEventListener('click', () => setPlaying(!playing));
+          teaserMotionPreference.addEventListener('change', event => {
+            if (event.matches) setPlaying(false);
+          });
         });
 
         const demoImage = document.getElementById('kist-demo-image');
