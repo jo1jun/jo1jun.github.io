@@ -302,11 +302,9 @@ body {
 
 .interest-chips {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 6px;
-  justify-content: safe center;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  justify-content: center;
   padding: 0;
   margin: 10px 0 4px;
   list-style: none;
@@ -559,13 +557,6 @@ body {
     flex: 0 0 auto;
     padding: 6px 10px;
     font-size: 12px;
-  }
-
-  .interest-chips {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    justify-content: center;
-    gap: 6px;
   }
 
   .mindmap-branches {
