@@ -31,7 +31,7 @@
     <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
     <link rel="manifest" href="site.webmanifest">
     <link rel="preload" href="images/personal-hero.webp" as="image" type="image/webp">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261022-2">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261217">
     <script src="scripts/email-contact.js?v=20261015-1" defer></script>
     <script type="application/ld+json">
       {
@@ -103,7 +103,7 @@
                       <span id="email-status" class="email-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
                       <input id="email-fallback" class="email-fallback" aria-label="Email address; select and copy" type="text" readonly hidden>
                     </span><noscript><span>jo1jun [at] postech.ac.kr</span></noscript><span class="sep"> | </span>
-                    <a href="cv/Wonjun_Jo_CV.pdf?v=20261215-2">CV</a><span class="sep"> | </span>
+                    <a href="cv/Wonjun_Jo_CV.pdf?v=20261217">CV</a><span class="sep"> | </span>
                     <a href="https://scholar.google.com/citations?hl=en&amp;user=-WfW-fUAAAAJ">Scholar</a><span class="sep"> | </span>
                     <a href="https://github.com/jo1jun">GitHub</a><span class="sep"> | </span>
                     <a href="https://www.linkedin.com/in/wonjun-jo-a21582300">LinkedIn</a>
@@ -184,6 +184,8 @@
                   <span class="unavailable-link" title="Not yet publicly available">Paper</span>
                   <span class="sep">|</span>
                   <a href="https://arxiv.org/abs/2612.20904">arXiv</a>
+                  <span class="sep">|</span>
+                  <a href="#kist-ramen">Ramen Demo</a>
                   <p>Enabling robot agents to request human demonstrations when skills fail, then correct and reuse those skills.</p>
                 </td>
               </tr>
@@ -408,7 +410,8 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                     <h3>KIST</h3>
                     <ul class="experience-details">
                       <li>Led the purchase and setup of <a href="https://franka.de/franka-research-3" target="_blank" rel="noopener noreferrer">Franka Research 3</a> + <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq 2F-85</a> and <a href="https://global.agilex.ai/products/nero" title="AgileX NERO robot arm" target="_blank" rel="noopener noreferrer">Bi-Nero</a> + <a href="https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html" target="_blank" rel="noopener noreferrer">Revo2 Touch</a>.</li>
-                      <li>Currently run real-robot experiments on the Franka Research 3 setup.</li>
+                      <li>Running experiments on a single Franka Research 3 arm.</li>
+                      <li>Setting up a dual-arm <a href="https://franka.de/" target="_blank" rel="noopener noreferrer">Bi-Franka</a> system with a <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq gripper</a>.</li>
                     </ul>
                   </div>
                   <div class="infrastructure-photos">
@@ -424,7 +427,23 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                       </a>
                       <figcaption><span class="infrastructure-photo-label">Bi-Nero + Revo2 Touch</span></figcaption>
                     </figure>
-                    <figure id="kist-block-stacking" class="infrastructure-photo infrastructure-demo">
+                    <figure class="infrastructure-photo wide">
+                      <a href="images/kist-bi-franka-setup.webp" target="_blank" rel="noopener noreferrer" aria-label="View the Bi-Franka setup at KIST">
+                        <img src="images/kist-bi-franka-setup.webp" alt="Two Franka arms mounted side by side at KIST, with a Robotiq gripper on the right arm" width="1440" height="1080" loading="lazy" decoding="async">
+                      </a>
+                      <figcaption><span class="infrastructure-photo-label">Bi-Franka + Robotiq Gripper</span></figcaption>
+                    </figure>
+                  </div>
+                  <div class="infrastructure-photos infrastructure-demos" id="kist-ramen">
+                    <figure class="infrastructure-photo wide">
+                      <video src="videos/ramen-prep.mp4" poster="videos/ramen-prep.jpg" width="1280" height="720" preload="none" controls playsinline muted loop aria-label="A robot adds seasoning to the noodles, moves the bowl to the cooker and starts it. Wrist camera inset, 8× speed."></video>
+                      <figcaption><span class="infrastructure-photo-label">Preparing ramen (8×)</span></figcaption>
+                    </figure>
+                    <figure class="infrastructure-photo">
+                      <video src="videos/ramen-ready.mp4" poster="videos/ramen-ready.jpg" width="540" height="960" preload="none" controls playsinline muted loop aria-label="The ramen boils as the cooker counts down to zero."></video>
+                      <figcaption><span class="infrastructure-photo-label">Ramen’s ready!</span></figcaption>
+                    </figure>
+                    <figure id="kist-block-stacking" class="infrastructure-photo">
                       <div class="infrastructure-demo-frame">
                         <img id="kist-demo-image" src="images/kist-block-stacking-poster-v2.webp" data-animated-src="images/kist-block-stacking-4x.gif" data-static-src="images/kist-block-stacking-poster-v2.webp" alt="Franka Research 3 stacking blocks at KIST" width="252" height="448" loading="lazy" decoding="async">
                         <button id="kist-demo-toggle" class="infrastructure-demo-toggle" type="button" aria-controls="kist-demo-image" aria-label="Pause block-stacking animation" hidden>Ⅱ</button>
@@ -716,8 +735,19 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
         demoToggle.hidden = false;
         setDemoPlaying(!teaserMotionPreference.matches);
         demoToggle.addEventListener('click', () => setDemoPlaying(!demoPlaying));
+        const ramenClips = document.querySelectorAll('#kist-ramen video');
+        const demoObserver = new IntersectionObserver(entries => {
+          for (const { target, intersectionRatio } of entries) {
+            if (intersectionRatio < 0.25) target.pause();
+            else if (!teaserMotionPreference.matches) target.play().catch(() => {});
+          }
+        }, { threshold: 0.25 });
+        ramenClips.forEach(clip => demoObserver.observe(clip));
         teaserMotionPreference.addEventListener('change', event => {
-          if (event.matches) setDemoPlaying(false);
+          if (event.matches) {
+            setDemoPlaying(false);
+            ramenClips.forEach(clip => clip.pause());
+          }
         });
 
         const profileFrame = document.querySelector('.profile-frame');

@@ -768,16 +768,23 @@ h2 {
   font-size: 14px;
 }
 
+/* Equal heights without cropping: two 3:4 photos and one 4:3 photo. */
 .infrastructure-photos {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+  grid-template-columns: 9fr 9fr 16fr;
   gap: 16px;
   align-items: start;
-  max-width: 620px;
   margin-top: 16px;
 }
 
+/* Match the height of the 16:9 demo and both 9:16 clips. */
+.infrastructure-demos {
+  grid-template-columns: 256fr 81fr 81fr;
+  scroll-margin-top: 16px;
+}
+
 .infrastructure-photo {
+  min-width: 0;
   width: 100%;
   margin: 0;
 }
@@ -786,7 +793,8 @@ h2 {
   display: block;
 }
 
-.infrastructure-photo img {
+.infrastructure-photo img,
+.infrastructure-photo video {
   display: block;
   width: 100%;
   height: auto;
@@ -817,19 +825,18 @@ h2 {
   outline-offset: 2px;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 650px) {
   .infrastructure-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .infrastructure-demo {
+  .infrastructure-photo.wide {
     grid-column: 1 / -1;
-    justify-self: center;
-    max-width: 212px;
   }
 }
 
 .infrastructure-photo figcaption {
+  text-wrap: balance;
   margin-top: 6px;
   color: #475766;
   font-size: 12px;
