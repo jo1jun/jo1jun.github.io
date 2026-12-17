@@ -236,6 +236,10 @@ body {
   vertical-align: middle;
 }
 
+.intro-copy > p {
+  text-wrap: balance;
+}
+
 .intro-photo {
   width: 30%;
   max-width: 30%;
@@ -854,6 +858,19 @@ h2 {
   .demo-pair figure:last-child {
     width: min(68%, 226px);
     justify-self: center;
+  }
+}
+
+@media (max-width: 375px) {
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 6px;
+  }
+
+  .contact-links .sep {
+    display: none;
   }
 }
 
