@@ -31,7 +31,7 @@
     <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
     <link rel="manifest" href="site.webmanifest">
     <link rel="preload" href="images/personal-hero.webp" as="image" type="image/webp">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261217">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261217-2">
     <script src="scripts/email-contact.js?v=20261015-1" defer></script>
     <script type="application/ld+json">
       {
@@ -122,6 +122,7 @@
           <div class="section-tabs" role="tablist" aria-label="Site sections" aria-orientation="horizontal">
             <button id="tab-btn-research" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-research" tabindex="0" data-tab-target="tab-research">Research</button>
             <button id="tab-btn-experience" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-experience" tabindex="-1" data-tab-target="tab-experience">Experience</button>
+            <button id="tab-btn-demos" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-demos" tabindex="-1" data-tab-target="tab-demos">Robot Demos</button>
             <button id="tab-btn-photo" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-photo" tabindex="-1" data-tab-target="tab-photo">Photo</button>
             <button id="tab-btn-music" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-music" tabindex="-1" data-tab-target="tab-music">Music</button>
           </div>
@@ -434,23 +435,6 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                       <figcaption><span class="infrastructure-photo-label">Bi-Franka + Robotiq Gripper</span></figcaption>
                     </figure>
                   </div>
-                  <div class="infrastructure-photos infrastructure-demos" id="kist-ramen">
-                    <figure class="infrastructure-photo wide">
-                      <video src="videos/ramen-prep.mp4" poster="videos/ramen-prep.jpg" width="1280" height="720" preload="none" controls playsinline muted loop aria-label="A robot adds seasoning to the noodles, moves the bowl to the cooker and starts it. Wrist camera inset, 8× speed."></video>
-                      <figcaption><span class="infrastructure-photo-label">Preparing ramen (8×)</span></figcaption>
-                    </figure>
-                    <figure class="infrastructure-photo">
-                      <video src="videos/ramen-ready.mp4" poster="videos/ramen-ready.jpg" width="540" height="960" preload="none" controls playsinline muted loop aria-label="The ramen boils as the cooker counts down to zero."></video>
-                      <figcaption><span class="infrastructure-photo-label">Ramen’s ready!</span></figcaption>
-                    </figure>
-                    <figure id="kist-block-stacking" class="infrastructure-photo">
-                      <div class="infrastructure-demo-frame">
-                        <img id="kist-demo-image" src="images/kist-block-stacking-poster-v2.webp" data-animated-src="images/kist-block-stacking-4x.gif" data-static-src="images/kist-block-stacking-poster-v2.webp" alt="Franka Research 3 stacking blocks at KIST" width="252" height="448" loading="lazy" decoding="async">
-                        <button id="kist-demo-toggle" class="infrastructure-demo-toggle" type="button" aria-controls="kist-demo-image" aria-label="Pause block-stacking animation" hidden>Ⅱ</button>
-                      </div>
-                      <figcaption id="kist-block-stacking-caption"><span class="infrastructure-photo-label">Block stacking!</span></figcaption>
-                    </figure>
-                  </div>
                 </div>
                 <div class="infrastructure-group">
                   <h3>POSTECH &rarr; KAIST</h3>
@@ -463,6 +447,34 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
             </section>
           </div>
 
+
+          <div id="tab-demos" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-demos" hidden>
+            <section id="kist-ramen" aria-labelledby="ramen-heading">
+              <header class="section-heading">
+                <h2 id="ramen-heading">Making Ramen!</h2>
+                <a href="https://rtgr-robot.github.io/#ramen">RTGR Project Page</a>
+              </header>
+              <div class="demo-pair">
+                <figure>
+                  <video src="videos/ramen-prep.mp4" poster="videos/ramen-prep.jpg" width="1280" height="720" preload="none" controls playsinline muted loop aria-label="A robot adds seasoning to the noodles, moves the bowl to the cooker and starts it. Wrist camera inset, 8× speed."></video>
+                  <figcaption>Preparing ramen (8×)</figcaption>
+                </figure>
+                <figure>
+                  <video src="videos/ramen-ready.mp4" poster="videos/ramen-ready.jpg" width="540" height="960" preload="none" controls playsinline muted loop aria-label="The ramen boils as the cooker counts down to zero."></video>
+                  <figcaption>Ramen’s ready!</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section id="kist-block-stacking" aria-labelledby="kist-block-stacking-caption">
+              <header class="section-heading">
+                <h2 id="kist-block-stacking-caption">Block Stacking!</h2>
+              </header>
+              <div class="demo-frame">
+                <img id="kist-demo-image" src="images/kist-block-stacking-poster-v2.webp" data-animated-src="images/kist-block-stacking-4x.gif" data-static-src="images/kist-block-stacking-poster-v2.webp" alt="Franka Research 3 stacking blocks at KIST" width="252" height="448" loading="lazy" decoding="async">
+                <button id="kist-demo-toggle" class="demo-toggle" type="button" aria-controls="kist-demo-image" aria-label="Pause block-stacking animation" hidden>Ⅱ</button>
+              </div>
+            </section>
+          </div>
 
           <div id="tab-music" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-music" hidden>
             <header class="section-heading">
@@ -735,18 +747,18 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
         demoToggle.hidden = false;
         setDemoPlaying(!teaserMotionPreference.matches);
         demoToggle.addEventListener('click', () => setDemoPlaying(!demoPlaying));
-        const ramenClips = document.querySelectorAll('#kist-ramen video');
+        const demoClips = document.querySelectorAll('#tab-demos video');
         const demoObserver = new IntersectionObserver(entries => {
           for (const { target, intersectionRatio } of entries) {
             if (intersectionRatio < 0.25) target.pause();
             else if (!teaserMotionPreference.matches) target.play().catch(() => {});
           }
         }, { threshold: 0.25 });
-        ramenClips.forEach(clip => demoObserver.observe(clip));
+        demoClips.forEach(clip => demoObserver.observe(clip));
         teaserMotionPreference.addEventListener('change', event => {
           if (event.matches) {
             setDemoPlaying(false);
-            ramenClips.forEach(clip => clip.pause());
+            demoClips.forEach(clip => clip.pause());
           }
         });
 

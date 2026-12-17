@@ -777,13 +777,8 @@ h2 {
   margin-top: 16px;
 }
 
-/* Match the height of the 16:9 demo and both 9:16 clips. */
-.infrastructure-demos {
-  grid-template-columns: 256fr 81fr 81fr;
-  scroll-margin-top: 16px;
-}
-
-.infrastructure-photo {
+.infrastructure-photo,
+.demo-pair figure {
   min-width: 0;
   width: 100%;
   margin: 0;
@@ -794,18 +789,44 @@ h2 {
 }
 
 .infrastructure-photo img,
-.infrastructure-photo video {
+#tab-demos video,
+.demo-frame img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 6px;
 }
 
-.infrastructure-demo-frame {
-  position: relative;
+#tab-demos .section-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
 }
 
-.infrastructure-demo-toggle {
+#tab-demos .section-heading a {
+  font-size: 13px;
+}
+
+#tab-demos, #tab-demos section {
+  scroll-margin-top: 68px;
+}
+
+/* Equal heights for the 16:9 and 9:16 views of one task. */
+.demo-pair {
+  display: grid;
+  grid-template-columns: 256fr 81fr;
+  gap: 16px;
+  padding: 20px;
+}
+
+.demo-frame {
+  position: relative;
+  width: min(252px, 68%);
+  margin: 20px auto;
+}
+
+.demo-toggle {
   position: absolute;
   right: 6px;
   bottom: 6px;
@@ -820,7 +841,7 @@ h2 {
   cursor: pointer;
 }
 
-.infrastructure-demo-toggle:focus-visible {
+.demo-toggle:focus-visible {
   outline: 2px solid #2b557b;
   outline-offset: 2px;
 }
@@ -833,9 +854,33 @@ h2 {
   .infrastructure-photo.wide {
     grid-column: 1 / -1;
   }
+
+  .demo-pair {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .demo-pair figure:last-child {
+    width: min(68%, 226px);
+    justify-self: center;
+  }
 }
 
-.infrastructure-photo figcaption {
+@media (max-width: 440px) {
+  .section-tabs {
+    gap: clamp(3px, 1vw, 4px);
+    padding-inline: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding-inline: clamp(3px, 5vw - 13px, 6px);
+    font-size: clamp(11px, 3.33vw, 12px);
+  }
+}
+
+.infrastructure-photo figcaption,
+.demo-pair figcaption {
   text-wrap: balance;
   margin-top: 6px;
   color: #475766;
@@ -848,7 +893,8 @@ h2 {
   display: block;
 }
 
-.infrastructure-photo-label {
+.infrastructure-photo-label,
+.demo-pair figcaption {
   margin-bottom: 3px;
   color: #203447;
   font-weight: 600;
