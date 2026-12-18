@@ -1,0 +1,118 @@
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 700px), (max-width: 960px) and (max-height: 540px)');
+  const template = document.getElementById('clip-toolbar');
+
+  function clock(t) {
+    return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  }
+
+  // Inline demo controls sit outside the image, leaving the wrist inset visible.
+  function demoControls(video) {
+    const bar = template.content.firstElementChild.cloneNode(true);
+    const button = bar.querySelector('.clip-play');
+    const expand = bar.querySelector('.clip-expand');
+    const slider = bar.querySelector('input');
+    const time = bar.querySelector('span');
+    bar.setAttribute('aria-label', video.getAttribute('aria-label'));
+    video.after(bar);
+
+    function position() {
+      if (!mobile.matches || !Number.isFinite(video.duration)) return;
+      slider.disabled = false;
+      slider.max = video.duration;
+      slider.value = video.currentTime;
+      time.textContent = clock(video.currentTime) + ' / ' + clock(video.duration);
+      slider.setAttribute('aria-valuetext', time.textContent);
+    }
+    function layout() {
+      video.controls = !mobile.matches || document.fullscreenElement === video;
+      position();
+    }
+    slider.oninput = () => { video.currentTime = Number(slider.value); };
+    expand.hidden = !(document.fullscreenEnabled && video.requestFullscreen || video.webkitEnterFullscreen);
+    expand.onclick = async () => {
+      try {
+        if (document.fullscreenEnabled && video.requestFullscreen) await video.requestFullscreen();
+        else video.webkitEnterFullscreen();
+      } catch {
+        video.controls = true;
+      }
+    };
+    video.addEventListener('durationchange', position);
+    video.addEventListener('timeupdate', position);
+    mobile.addEventListener('change', layout);
+    document.addEventListener('fullscreenchange', layout);
+    layout();
+    return button;
+  }
+
+  for (const video of document.querySelectorAll('video')) {
+    const teaser = video.closest('.animated-teaser');
+    const button = teaser ? teaser.querySelector('.teaser-toggle') : demoControls(video);
+    let inView = false;
+    let wantsPlay = !reduced.matches;
+    let autoPausing = false;
+    video.muted = true;
+    button.hidden = false;
+
+    function render() {
+      const label = video.paused ? 'Play' : 'Pause';
+      if (teaser) {
+        button.textContent = label;
+        button.setAttribute('aria-label', label + ' teaser animation');
+      } else {
+        button.setAttribute('aria-label', label);
+        button.querySelector('path').setAttribute('d',
+          video.paused ? 'M6 3v18l15-9z' : 'M5 3h5v18H5zm9 0h5v18h-5z');
+      }
+    }
+    function play() {
+      // Autoplay may be blocked by the browser. Leave a working play button.
+      video.play().catch(render);
+    }
+    function toggle() {
+      wantsPlay = video.paused;
+      if (wantsPlay) play();
+      else video.pause();
+    }
+    function refresh() {
+      const fullscreen = document.fullscreenElement;
+      if (!inView || document.hidden || (fullscreen && fullscreen !== video)) {
+        if (!video.paused) {
+          autoPausing = true;
+          video.pause();
+        }
+      } else if (wantsPlay && video.paused) {
+        play();
+      } else if (!wantsPlay && video.preload === 'none') {
+        video.preload = 'metadata';
+      }
+    }
+    button.onclick = toggle;
+    if (!teaser) video.addEventListener('click', () => { if (!video.controls) toggle(); });
+    video.addEventListener('play', () => {
+      wantsPlay = true;
+      render();
+    });
+    video.addEventListener('pause', () => {
+      if (!autoPausing && inView && !document.hidden) wantsPlay = false;
+      autoPausing = false;
+      render();
+    });
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) {
+        wantsPlay = false;
+        video.pause();
+      }
+    });
+    document.addEventListener('visibilitychange', refresh);
+    document.addEventListener('fullscreenchange', refresh);
+    const observer = new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].intersectionRatio >= 0.25;
+      refresh();
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    render();
+  }
+})();
