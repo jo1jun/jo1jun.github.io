@@ -1104,3 +1104,23 @@ span.highlight {
   background: #000;
   object-fit: contain;
 }
+
+html.demo-open { overflow: hidden; }
+#tab-demos .enlarged {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #000;
+}
+#tab-demos .enlarged video {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  min-height: 0; object-fit: contain;
+}
+#tab-demos .enlarged figcaption { display: none; }
+#tab-demos .enlarged .clip-controls { margin: 0; border-radius: 0; }

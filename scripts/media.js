@@ -2,6 +2,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 700px), (max-width: 960px) and (max-height: 540px)');
   const template = document.getElementById('clip-toolbar');
+  let expanded = null;
+  const refreshPlayers = [];
 
   function clock(t) {
     return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -25,20 +27,48 @@
       time.textContent = clock(video.currentTime) + ' / ' + clock(video.duration);
       slider.setAttribute('aria-valuetext', time.textContent);
     }
+    // Some in-app browsers advertise fullscreen but reject the request.
+    // Keep the same video and its controls in place rather than reloading it.
+    const icon = expand.querySelector('path');
+    const openIcon = icon.getAttribute('d');
+    let scrollPosition;
+    function enlarge(active) {
+      if (active) scrollPosition = window.scrollY;
+      expanded = active ? video : null;
+      document.documentElement.classList.toggle('demo-open', active);
+      video.parentElement.classList.toggle('enlarged', active);
+      expand.setAttribute('aria-label', active ? 'Exit full screen' : 'Full screen');
+      icon.setAttribute('d', active ? 'M3 5l2-2 7 7 7-7 2 2-7 7 7 7-2 2-7-7-7 7-2-2 7-7z' : openIcon);
+      if (!active) {
+        window.scrollTo(0, scrollPosition);
+        // Re-align the video if the phone rotated during playback.
+        const rect = video.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > innerHeight) video.scrollIntoView({ block: 'center' });
+      }
+      refreshPlayers.forEach(refresh => refresh());
+    }
     function layout() {
+      if (!mobile.matches && expanded === video) enlarge(false);
       video.controls = !mobile.matches || document.fullscreenElement === video;
       position();
     }
     slider.oninput = () => { video.currentTime = Number(slider.value); };
-    expand.hidden = !(document.fullscreenEnabled && video.requestFullscreen || video.webkitEnterFullscreen);
     expand.onclick = async () => {
+      if (expanded === video) return enlarge(false);
       try {
         if (document.fullscreenEnabled && video.requestFullscreen) await video.requestFullscreen();
-        else video.webkitEnterFullscreen();
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        else enlarge(true);
       } catch {
-        video.controls = true;
+        enlarge(true);
       }
     };
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && expanded === video) enlarge(false);
+    });
+    window.addEventListener('hashchange', () => {
+      if (expanded === video) enlarge(false);
+    });
     video.addEventListener('durationchange', position);
     video.addEventListener('timeupdate', position);
     mobile.addEventListener('change', layout);
@@ -77,7 +107,7 @@
       else video.pause();
     }
     function refresh() {
-      const fullscreen = document.fullscreenElement;
+      const fullscreen = document.fullscreenElement || expanded;
       if (!inView || document.hidden || (fullscreen && fullscreen !== video)) {
         if (!video.paused) {
           autoPausing = true;
@@ -106,6 +136,7 @@
         video.pause();
       }
     });
+    refreshPlayers.push(refresh);
     document.addEventListener('visibilitychange', refresh);
     document.addEventListener('fullscreenchange', refresh);
     const observer = new IntersectionObserver(entries => {
