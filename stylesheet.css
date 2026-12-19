@@ -1017,10 +1017,10 @@ span.highlight {
   }
 }
 
-@media (max-width: 519px), (min-width: 701px) and (max-width: 759px) {
+@media (max-width: 539px), (min-width: 701px) and (max-width: 799px) {
   .interest-chips {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1.32fr);
+    grid-template-columns: minmax(0,1fr) minmax(0,1.18fr);
     max-width: 360px;
     margin-inline: auto;
   }
@@ -1041,6 +1041,7 @@ span.highlight {
 }
 
 @media (max-width: 359px) {
+  .interest-chip { padding-inline: 0; }
   .section-tabs, .subtabs { gap: 4px; }
   .tab-btn, .subtab-btn { font-size: 13px; }
   .intro-copy .contact-links { gap: 2px; font-size: 13px; }
