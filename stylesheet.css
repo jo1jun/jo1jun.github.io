@@ -221,6 +221,38 @@ body {
   box-shadow: 0 14px 38px rgba(17, 34, 51, 0.1);
 }
 
+@media (min-width: 961px) {
+  /* Extend the background beside the introduction without moving the card or Earth. */
+  body {
+    --intro-fade: 300px;
+  }
+
+  .top-hero {
+    padding-bottom: var(--intro-fade);
+    background-position: center 65%;
+  }
+
+  .pale-blue-dot .top-hero {
+    background-position-y: calc(52% - 20px - var(--intro-fade) * 0.52);
+  }
+
+  .top-hero::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(247, 249, 252, 0) 32%,
+      rgba(247, 249, 252, 0.12) 47%,
+      rgba(247, 249, 252, 0.48) 65%,
+      rgba(247, 249, 252, 0.86) 84%,
+      #f7f9fc 100%
+    );
+  }
+
+  .page-shell {
+    margin-top: calc(-56px - var(--intro-fade));
+    background-color: rgba(255, 255, 255, 0.97);
+  }
+}
+
 .intro-table,
 .entry-table,
 .layout-table,
