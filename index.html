@@ -30,8 +30,22 @@
     <link rel="canonical" href="https://jo1jun.github.io/">
     <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preload" href="images/personal-hero.webp" as="image" type="image/webp">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261219-1">
+    <script>
+      // Choose once per page load, before the browser requests either background.
+      {
+        const showEarth = Math.random() < 0.5;
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.href = showEarth ? 'images/pale-blue-dot-2020.jpg' : 'images/personal-hero.webp';
+        if (showEarth) {
+          document.documentElement.classList.add('pale-blue-dot');
+          preload.onerror = () => document.documentElement.classList.remove('pale-blue-dot');
+        }
+        document.head.append(preload);
+      }
+    </script>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261224-1">
     <script src="scripts/media.js?v=20261218-4" defer></script>
     <script src="scripts/email-contact.js?v=20261015-1" defer></script>
     <script type="application/ld+json">

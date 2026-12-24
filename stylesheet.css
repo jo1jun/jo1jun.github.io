@@ -187,6 +187,13 @@ body {
   overflow: hidden;
 }
 
+/* Anchor Earth at its original coordinates, just above the fade even on narrow screens. */
+.pale-blue-dot .top-hero {
+  background-image: url('images/pale-blue-dot-2020.jpg');
+  background-size: max(100%, 1100px) auto;
+  background-position: 59.5% calc(52% - 20px);
+}
+
 .top-hero::after {
   content: "";
   position: absolute;
