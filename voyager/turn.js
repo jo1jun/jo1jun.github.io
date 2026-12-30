@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 // A vertical first stroke belongs to the page, unless that leads nowhere. After a sideways start
 // the same finger can travel anywhere. Never cancel a two-finger zoom.
 export function turning(section, signal, accepts, start, move, finish) {

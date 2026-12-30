@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 // The hub is unique; the same three-bay section forms each quarter of the ring.
 // One packed vertex: position (3 x i16), normal (3 x i8), pad, color + metal (4 x u8).
 export async function createShip(host, onLoss) {

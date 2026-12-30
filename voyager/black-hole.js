@@ -1,4 +1,6 @@
-import { turning } from './turn.js?v=20261230-14';
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
+// Material by others belongs to its owners and keeps its own terms.
+import { turning } from './turn.js?v=20261230-15';
 // A black hole drawn live. Every pixel follows its ray of light around the hole
 // and through the glowing gas, so the picture is right from any side. The look
 // and the first view follow the ray tracing model (James, von

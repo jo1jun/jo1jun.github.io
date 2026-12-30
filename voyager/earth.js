@@ -1,10 +1,11 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 // Blue Marble Next Generation, May 2004, supplies the surface. Ten
 // EPIC views from DSCOVR on 31 May 2023 supply the clouds. Both maps
 // use the same coordinates as the night lights. Antarctic sea ice and
 // the cloud cover beyond the southern horizon are estimates. Distances
 // are in Earth radii, with x right, y up and z towards the camera.
 
-import { turning } from './turn.js?v=20261230-14';
+import { turning } from './turn.js?v=20261230-15';
 
 const SIZE = 2048;                             // of the still, in pixels
 const MIDDLE = [1027.76 / SIZE, 1023.82 / SIZE], RADIUS = 766 / SIZE; // of the globe in it

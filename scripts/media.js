@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 700px), (max-width: 960px) and (max-height: 540px)');

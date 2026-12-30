@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 (() => {
   const root = document.documentElement, main = document.querySelector('main');
   // A browser that skips the passage between two pages says so in promises. Nobody waits for them.
@@ -39,11 +40,11 @@
     return { set(ready, visible) { near = ready; seen = visible; update(); }, get scene() { return scene; }, get opening() { return opening; } };
   }
   const earth = live(async saved => {
-    const { openEarth } = await import('./earth.js?v=20261230-14');
+    const { openEarth } = await import('./earth.js?v=20261230-15');
     await moving;
     return openEarth(vision, saved, atRest);
   });
-  const hole = live(async () => (await import('./black-hole.js?v=20261230-14')).openHole(beyond, atRest));
+  const hole = live(async () => (await import('./black-hole.js?v=20261230-15')).openHole(beyond, atRest));
 
   // Where the page is, in scenes. What comes next gets ready when this one has settled.
   let level = -1, rest = 0, since = 0, later, parked = false, leaving = false, departing = false;

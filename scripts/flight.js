@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 (() => {
   const earth = document.querySelector('.earth-link');
   const sky = earth.parentElement;
@@ -33,7 +34,7 @@
     if (loading) return;
     loading = true;
     try {
-      const { createShip } = await import('./endurance.js?v=20261224-2');
+      const { createShip } = await import('./endurance.js?v=20261230-1');
       render = await createShip(ship, fallback);
       if (!render) fallback();
     } catch {

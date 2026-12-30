@@ -1,3 +1,4 @@
+// © 2026 Wonjun Jo. All rights reserved. Please do not copy without permission.
 (() => {
   const button = document.getElementById('copy-email');
   const status = document.getElementById('email-status');
