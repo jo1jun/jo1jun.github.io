@@ -373,7 +373,7 @@
   // dark: out of the black hole. There the dot is all one sees, and it comes closer at once.
   function comeFromAfar(dot, dark) {
     const far = document.createElement('div'), sky = new Image(), light = document.createElement('i');
-    const texts = [vision.querySelector('.words'), vision.querySelector('.mast')];
+    const texts = [vision.querySelector('.words'), vision.querySelector('.mast'), tune];
     const end = new AbortController(), { signal } = end;
     const moves = [], veils = [];                        // veils: what moves the homepage's picture
     const travel = dark ? 5200 : FLIGHT;                 // out of the hole Earth comes slower and slower, like a landing
@@ -769,38 +769,35 @@
   // Music for the trip, in Apple's own player. Nothing loads from Apple until it is
   // asked for, and only the player's own button starts it. The player folds away
   // when the reader moves on, and the music goes on. The note at the top right
-  // opens it again.
-  const [music, player, tune] = ['.music', '.player', '.tune'].map(name => document.querySelector(name));
+  // opens and folds it.
+  const [player, tune] = ['.player', '.tune'].map(name => document.querySelector(name));
   function openPlayer(open) {
     // Folded, it gives the keys back to the page. Safari does not let go by blur().
     if (!open && document.activeElement === player.firstChild) window.focus();
     player.classList.toggle('away', !open);
     tune.setAttribute('aria-expanded', open);
   }
-  music.addEventListener('click', event => {
+  tune.setAttribute('aria-expanded', false);
+  tune.addEventListener('click', event => {
     if (held(event)) return;
     event.preventDefault();
-    if (!player.firstChild) {
-      const frame = document.createElement('iframe');
-      frame.title = 'Apple Music';
-      frame.allow = 'autoplay *; encrypted-media *; clipboard-write';
-      // Without a country in its address the player uses that of the listener's account.
-      frame.src = music.href.replace('//music.', '//embed.music.') + '?theme=dark';
-      player.append(frame);
-      tune.hidden = false;
-    }
+    if (player.firstChild) return openPlayer(player.classList.contains('away'));
+    const frame = document.createElement('iframe');
+    frame.title = 'Apple Music';
+    frame.allow = 'autoplay *; encrypted-media *; clipboard-write';
+    // Without a country in its address the player uses that of the listener's account.
+    frame.src = tune.href.replace('//music.', '//embed.music.') + '?theme=dark';
+    player.append(frame);
     try {
       if (navigator.audioSession) navigator.audioSession.type = 'ambient';
     } catch { /* This browser keeps its own mixing policy. */ }
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
-      player.ambient ??= new Audio();
+      player.ambient = new Audio();
       player.ambient.resume().catch(() => {});
     } catch { /* The music player works independently. */ }
     openPlayer(true);
-    if (!event.detail) tune.focus();                  // by keyboard, the next Tab leads into it
   });
-  tune.addEventListener('click', () => openPlayer(player.classList.contains('away')));
 
   // Keep one description of Earth as the photograph and its canvas trade places.
   globe.setAttribute('role', 'img');

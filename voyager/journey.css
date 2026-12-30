@@ -81,7 +81,7 @@ html:not(.script) .step { display: none; }
 .home, .descend { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; text-shadow: 0 1px 10px #000; }
 .home .icon { transform: rotate(180deg); }
 .home, .tune { outline-offset: 0; }                   /* on a low window they touch the top */
-:is(.home, .music, .descend):hover { color: #b8dfff; }
+:is(.home, .descend):hover { color: #b8dfff; }
 h1, h2 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-weight: 300;
@@ -94,8 +94,6 @@ h1 { font-size: clamp(48px, min(4.8vw, 13svh), 140px); white-space: nowrap; }
 .globe img { object-fit: contain; }
 .globe canvas { border-radius: 50%; }
 #vision .backdrop::after { background: linear-gradient(90deg, #0003, #0005 34%, transparent 63%); }
-.music { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; margin-top: clamp(18px, 2.8svh, 34px); border: 1px solid #fff5; border-radius: 50%; }      /* on a low screen the arrow comes close */
-.music .icon { width: 19px; height: 19px; }
 .descend { position: absolute; left: var(--inset); bottom: calc(var(--foot) + 4svh); width: 48px; }
 .descend .icon { transform: rotate(90deg); width: 29px; height: 29px; }
 
@@ -154,7 +152,7 @@ main:has(#beyond.leaving) { overflow: hidden; }
 }
 .player iframe { display: block; width: 100%; height: 100%; border: 0; }
 .player.away { opacity: 0; visibility: hidden; transition: none; }
-.tune { position: fixed; top: var(--head); right: calc(var(--edge) - 12px); z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; color: inherit; background: none; cursor: pointer; }
+.tune { position: fixed; top: var(--head); right: calc(var(--edge) - 12px); z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; }
 @media (hover: hover) { .tune:hover { color: #b8dfff; } }
 @media (forced-colors: active) { .tune { background: ButtonFace; } }
 @media (hover: hover) and (orientation: landscape) and (max-height: 1010px) { .player { right: calc(var(--edge) + 52px); } }   /* beside the arrow */
@@ -172,7 +170,6 @@ main:has(#beyond.leaving) { overflow: hidden; }
   #vision .backdrop::after { background: linear-gradient(transparent 42%, #0003 54%, black 60%); }
   .globe { width: auto; max-width: 100%; aspect-ratio: 68 / 57; margin-inline: auto; height: min(57%, 120vw); top: max(0px, 28.5% - 60vw); }
   .globe img { object-fit: cover; }
-  .music { margin-top: clamp(12px, 2svh, 30px); }
   .descend { bottom: var(--foot); }
   .descend .icon { width: 24px; height: 24px; }
   .leave { font-size: 14px; }
@@ -183,16 +180,11 @@ main:has(#beyond.leaving) { overflow: hidden; }
   #beyond picture { width: max(100%, var(--diameter) * 1206 / 646); height: max(100%, var(--diameter) * 2622 / 646); }
 }
 @media (orientation: portrait) and (max-height: 480px) { #vision .backdrop::after { background: linear-gradient(transparent calc(100% - 290px), black calc(100% - 200px)); } }      /* Earth sinks into the dark above the words */
-@media (orientation: landscape) {
-  .copy { position: relative; }
-  .music { position: absolute; top: 100%; }          /* so the title stands level with the middle of Earth */
-}
 @media (orientation: landscape) and (max-height: 630px), (orientation: landscape) and (max-width: 900px) {
   :root { --inset: max(6vw, env(safe-area-inset-left), env(safe-area-inset-right)); --head: max(3px, env(safe-area-inset-top)); --foot: max(4px, env(safe-area-inset-bottom)); }
   .home { font-size: 13px; }
   h1 { font-size: min(5.8vw, 12svh, 58px); }
   .globe { width: 54%; }
-  .music { margin-top: clamp(4px, 2.4svh, 14px); }
   .descend { bottom: var(--foot); }
 }
 /* A phone on its side: no header above the words, so use its space. */
@@ -201,7 +193,8 @@ main:has(#beyond.leaving) { overflow: hidden; }
 
 /* The flight out of Voyager's photograph, and out of the black hole. */
 @media (prefers-reduced-motion: no-preference) {
-  .afar :is(.globe, .words, .mast) { opacity: 0; }
+  .afar :is(.globe, .words, .mast, .tune), :root:has(#beyond.leaving) .tune { opacity: 0; }
+  :root:has(#beyond.leaving) .tune { pointer-events: none; transition: opacity .5s; }
   .departing main { overflow: hidden; }
   .far { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; }
   .far > * { position: absolute; top: 0; left: 0; will-change: transform, opacity; }
