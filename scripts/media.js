@@ -80,6 +80,8 @@
   for (const video of document.querySelectorAll('video')) {
     const teaser = video.closest('.animated-teaser');
     const button = teaser ? teaser.querySelector('.teaser-toggle') : demoControls(video);
+    if (teaser) button.append(template.content.querySelector('.clip-play svg').cloneNode(true));
+    const icon = button.querySelector('path');
     let inView = false;
     let wantsPlay = !reduced.matches;
     let autoPausing = false;
@@ -88,14 +90,8 @@
 
     function render() {
       const label = video.paused ? 'Play' : 'Pause';
-      if (teaser) {
-        button.textContent = label;
-        button.setAttribute('aria-label', label + ' teaser animation');
-      } else {
-        button.setAttribute('aria-label', label);
-        button.querySelector('path').setAttribute('d',
-          video.paused ? 'M6 3v18l15-9z' : 'M5 3h5v18H5zm9 0h5v18h-5z');
-      }
+      button.setAttribute('aria-label', teaser ? label + ' ' + button.dataset.name + ' teaser' : label);
+      icon.setAttribute('d', video.paused ? 'M6 3v18l15-9z' : 'M5 3h5v18H5zm9 0h5v18h-5z');
     }
     function play() {
       // Autoplay may be blocked by the browser. Leave a working play button.

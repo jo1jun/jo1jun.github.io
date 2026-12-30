@@ -11,42 +11,30 @@
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="google-site-verification" content="B8IHX5YhGs9bh2tArldfuPFC9TTQtqP61VqYt1KHlAc" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
     <meta property="og:title" content="Wonjun Jo">
     <meta property="og:description" content="">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jo1jun.github.io/">
-    <meta property="og:image" content="https://jo1jun.github.io/images/og-card-v6.jpg">
-    <meta property="og:image:secure_url" content="https://jo1jun.github.io/images/og-card-v6.jpg">
+    <meta property="og:image" content="https://jo1jun.github.io/images/og-card-v7.jpg">
+    <meta property="og:image:secure_url" content="https://jo1jun.github.io/images/og-card-v7.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Portrait of Wonjun Jo above his name and Toward Embodied AI Agent, on the homepage's orange-and-blue nebula background">
+    <meta property="og:image:alt" content="Wonjun Jo’s portrait and the words “Toward Embodied AI Agent” against Voyager 1’s Pale Blue Dot photograph of Earth.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Wonjun Jo">
     <meta name="twitter:description" content="">
-    <meta name="twitter:image" content="https://jo1jun.github.io/images/og-card-v6.jpg">
-    <meta name="twitter:image:alt" content="Portrait of Wonjun Jo above his name and Toward Embodied AI Agent, on the homepage's orange-and-blue nebula background">
-    <meta name="theme-color" content="#1d3954">
+    <meta name="twitter:image" content="https://jo1jun.github.io/images/og-card-v7.jpg">
+    <meta name="twitter:image:alt" content="Wonjun Jo’s portrait and the words “Toward Embodied AI Agent” against Voyager 1’s Pale Blue Dot photograph of Earth.">
+    <meta name="theme-color" content="#142033">
     <link rel="canonical" href="https://jo1jun.github.io/">
-    <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
-    <link rel="manifest" href="site.webmanifest">
-    <script>
-      // Choose once per page load, before the browser requests either background.
-      {
-        const showEarth = Math.random() < 0.5;
-        const preload = document.createElement('link');
-        preload.rel = 'preload';
-        preload.as = 'image';
-        preload.href = showEarth ? 'images/pale-blue-dot-2020.jpg' : 'images/personal-hero.webp';
-        if (showEarth) {
-          document.documentElement.classList.add('pale-blue-dot');
-          preload.onerror = () => document.documentElement.classList.remove('pale-blue-dot');
-        }
-        document.head.append(preload);
-      }
-    </script>
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261224-2">
-    <script src="scripts/media.js?v=20261218-4" defer></script>
+    <link rel="icon" href="images/favicon.png?v=20261224-8" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="images/earth-icon.png?v=20261224-8" sizes="192x192">
+    <link rel="manifest" href="site.webmanifest?v=20261224-8">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261230-2">
+    <script src="scripts/flight.js?v=20261224-10" defer></script>
+    <script src="scripts/media.js?v=20261224-1" defer></script>
     <script src="scripts/email-contact.js?v=20261015-1" defer></script>
     <script type="application/ld+json">
       {
@@ -96,8 +84,19 @@
     </script>
   </head>
 
-  <body>
-    <div class="top-hero" aria-hidden="true"></div>
+  <body class="homepage">
+    <div class="sky-backdrop" aria-hidden="true">
+      <picture class="sky">
+        <source media="(prefers-reduced-data: reduce)" srcset="images/pale-blue-dot-1300.webp">
+        <source media="(max-width: 820px), (pointer: coarse) and (max-height: 600px)" srcset="images/pale-blue-dot-2600.webp">
+        <source media="(min-width: 2300px), (min-height: 1400px)" srcset="images/pale-blue-dot-2020.jpg">
+        <img class="sky-photo" alt="" src="images/pale-blue-dot-2600.webp" width="5230" height="5175" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="top-hero">
+      <a class="earth-link" href="voyager/index.html" aria-label="Open “Further, Together”"></a>
+      <span class="earth-flight" aria-hidden="true"></span>
+    </div>
     <main class="page-shell">
           <table class="intro-table" role="presentation"><tbody>
             <tr>
@@ -141,7 +140,6 @@
             <button id="tab-btn-experience" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-experience" tabindex="-1" data-tab-target="tab-experience">Experience</button>
             <button id="tab-btn-demos" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-demos" tabindex="-1" data-tab-target="tab-demos">Robot Demos</button>
             <button id="tab-btn-photo" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-photo" tabindex="-1" data-tab-target="tab-photo">Photo</button>
-            <button id="tab-btn-music" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-music" tabindex="-1" data-tab-target="tab-music">Music</button>
           </div>
 
           <div id="tab-research" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-research">
@@ -151,13 +149,11 @@
             <table class="entry-table" role="presentation"><tbody>
     <tr id="research-ftd">
       <td>
-        <div class="one animated-teaser">
-          <div class="two">
-            <a href="images/fine-tuning-drift-teaser.webp" target="_blank" rel="noopener noreferrer">
-              <video id="bafr-teaser-image" poster="images/fine-tuning-drift-teaser.webp" src="videos/bafr-bowl-comparison.mp4" preload="none" muted playsinline loop aria-label="BC picks the wrong bowl. BAFR moves the bowl from the cookie box to the plate as instructed." class="teaser-image" width="224" height="280"></video>
-            </a>
-          </div>
-          <button class="teaser-toggle" type="button" aria-controls="bafr-teaser-image" hidden>Play</button>
+        <div class="research-teaser animated-teaser">
+          <a href="images/fine-tuning-drift-teaser.webp" target="_blank" rel="noopener noreferrer">
+            <video id="bafr-teaser-image" poster="images/fine-tuning-drift-teaser.webp" src="videos/bafr-bowl-comparison.mp4" preload="none" muted playsinline loop aria-label="BC picks the wrong bowl. BAFR moves the bowl from the cookie box to the plate as instructed." class="teaser-image" width="224" height="280"></video>
+          </a>
+          <button class="teaser-toggle" type="button" aria-controls="bafr-teaser-image" data-name="BAFR" hidden></button>
         </div>
       </td>
       <td>
@@ -185,13 +181,11 @@
     </tr>
               <tr id="research-one-shot-teaching">
                 <td>
-                  <div class="one animated-teaser">
-                    <div class="two">
-                      <a href="images/rtgr-teaser.webp" target="_blank" rel="noopener noreferrer">
-                        <video id="rtgr-teaser-image" poster="images/rtgr-teaser.webp" src="videos/rtgr-drawer.mp4" preload="none" muted playsinline loop aria-label="A robot learns to open a drawer, then reuses the pulling motion at a new location and on a red Jenga block." class="teaser-image" width="384" height="340"></video>
-                      </a>
-                    </div>
-                    <button class="teaser-toggle" type="button" aria-controls="rtgr-teaser-image" hidden>Play</button>
+                  <div class="research-teaser animated-teaser">
+                    <a href="images/rtgr-teaser.webp" target="_blank" rel="noopener noreferrer">
+                      <video id="rtgr-teaser-image" poster="images/rtgr-teaser.webp" src="videos/rtgr-drawer.mp4" preload="none" muted playsinline loop aria-label="A robot learns to open a drawer, then reuses the pulling motion at a new location and on a red Jenga block." class="teaser-image" width="384" height="340"></video>
+                    </a>
+                    <button class="teaser-toggle" type="button" aria-controls="rtgr-teaser-image" data-name="RTGR" hidden></button>
                   </div>
                 </td>
                 <td>
@@ -223,13 +217,11 @@
 
                <tr id="research-lacd">
       <td>
-        <div class="one animated-teaser">
-          <div class="two">
-          <a href="images/lacd-teaser.gif" target="_blank" rel="noopener noreferrer">
+        <div class="research-teaser animated-teaser">
+          <a href="images/lacd-teaser.gif" target="_blank" rel="noopener noreferrer" class="figure-link">
             <video id="lacd-teaser-image" poster="images/lacd-teaser-static.png" src="videos/lacd-teaser.mp4" preload="none" muted playsinline loop aria-label="LiDAR-anchored collaborative distillation: initial features, Stage 1 image-to-LiDAR alignment, and Stage 2 LiDAR-to-image adaptation" class="teaser-image" width="568" height="524"></video>
           </a>
-        </div>
-          <button class="teaser-toggle" type="button" aria-controls="lacd-teaser-image" aria-label="Play teaser animation" hidden>Play</button>
+          <button class="teaser-toggle" type="button" aria-controls="lacd-teaser-image" data-name="LiDAR-Anchored" hidden></button>
         </div>
       </td>
       <td>
@@ -263,16 +255,13 @@
 
      <tr id="research-darkeqa">
       <td>
-        <div class="one">
-          <div class="two">
-          <a href="images/darkeqa-teaser.webp" target="_blank" rel="noopener noreferrer">
-            <img src="images/darkeqa-teaser.webp" alt="DarkQA low-light visual question answering benchmark overview" class="teaser-image" loading="lazy">
-          </a>
-        </div>
-        </div>
+        <a class="research-teaser light-comparison" href="images/darkeqa-teaser.webp" target="_blank" rel="noopener noreferrer" aria-label="DarkQA: the same kitchen in well-lit and low-light conditions. Open the full benchmark figure.">
+          <span>Well-lit</span>
+          <span>Low light</span>
+        </a>
       </td>
       <td>
-          <span class="papertitle">DarkQA: Benchmarking Vision-Language Models on Visual-Primitive Question Answering in Low-Light Indoor Scenes</span>
+          <span class="papertitle">DarkQA: Benchmarking Vision-Language Models on <span style="white-space: nowrap">Visual-Primitive</span> Question Answering in Low-Light Indoor Scenes</span>
         <br>
         Yohan Park,
         Hyunwoo Ha,
@@ -299,13 +288,9 @@
 
           <tr id="research-iccvw">
       <td>
-        <div class="one">
-          <div class="two">
-          <a href="images/cd-workshop-teaser.webp" target="_blank" rel="noopener noreferrer">
-            <img src="images/cd-workshop-teaser.webp" alt="Collaborative distillation method for lighting-robust and 3D-aware representations" class="teaser-image" loading="lazy">
-          </a>
-        </div>
-        </div>
+        <a class="research-teaser figure-link" href="images/cd-workshop-teaser.webp" target="_blank" rel="noopener noreferrer">
+          <img src="images/cd-workshop-teaser.webp" alt="Collaborative distillation method for lighting-robust and 3D-aware representations" class="teaser-image" loading="lazy">
+        </a>
       </td>
       <td>
           <span class="papertitle">
@@ -333,16 +318,12 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
 
     <tr id="research-accv">
       <td>
-        <div class="one">
-          <div class="two">
-          <a href="images/accv-teaser.webp" target="_blank" rel="noopener noreferrer">
-            <img src="images/accv-teaser.webp" alt="Overview of simple remedies for image-to-LiDAR representation learning" class="teaser-image" loading="lazy">
-          </a>
-        </div>
-        </div>
+        <a class="research-teaser figure-link" href="images/accv-teaser.webp" target="_blank" rel="noopener noreferrer">
+          <img src="images/accv-teaser.webp" alt="Cylindrical versus Cartesian coordinates and synchronized versus unsynchronized pairs. Open the full figure with the results." class="teaser-image" loading="lazy">
+        </a>
       </td>
       <td>
-          <span class="papertitle">The Devil is in the Details: Simple Remedies for Image-to-LiDAR Representation Learning</span>
+          <span class="papertitle">The Devil is in the Details: Simple Remedies for <span style="white-space: nowrap">Image-to-LiDAR</span> Representation Learning</span>
         <br>
         <strong><u>Wonjun Jo</u></strong>,
         Kwon Byung-Ki,
@@ -390,7 +371,7 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                 <td>
                   <span class="papertitle">KIST Physical AI Research Intern</span>
                   <br>
-                  Korea Institute of Science and Technology
+                  Korea Institute of Science and&nbsp;Technology
                   <br>
                   Jul. 2026 - Present
                   <br>
@@ -408,7 +389,7 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                 <td>
                   <span class="papertitle">POSTECH &rarr; KAIST Research Assistant</span>
                   <br>
-                  Korea Advanced Institute of Science and Technology
+                  Korea Advanced Institute of Science and&nbsp;Technology
                   <br>
                   (<a href="https://ami.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">lab</a> moved to KAIST in 2025)
                   <br>
@@ -430,7 +411,7 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                 <td>
                   <span class="papertitle">POSTECH Undergraduate Research Intern</span>
                   <br>
-                  Pohang University of Science and Technology
+                  Pohang University of Science and&nbsp;Technology
                   <br>
                   Jun. 2021 - Aug. 2021
                   <br>
@@ -447,7 +428,7 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                   <div>
                     <h3>KIST</h3>
                     <ul class="experience-details">
-                      <li>Led the purchase and setup of <span style="white-space: nowrap"><a href="https://franka.de/franka-research-3" target="_blank" rel="noopener noreferrer">Franka Research 3</a> + <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq 2F-85</a></span>, <span style="white-space: nowrap"><a href="https://global.agilex.ai/products/nero" title="AgileX NERO robot arm" target="_blank" rel="noopener noreferrer">Bi-Nero</a> + <a href="https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html" target="_blank" rel="noopener noreferrer">Revo2 Touch</a></span>, and <span style="white-space: nowrap"><a href="https://franka.de/" target="_blank" rel="noopener noreferrer">Bi-Franka</a> + <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq gripper</a></span>.</li>
+                      <li>Led the purchase and setup of <span style="white-space: nowrap"><a href="https://franka.de/franka-research-3" target="_blank" rel="noopener noreferrer">Franka Research&nbsp;3</a> + <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq 2F-85</a></span>, <span style="white-space: nowrap"><a href="https://global.agilex.ai/products/nero" title="AgileX NERO robot arm" target="_blank" rel="noopener noreferrer">Bi-Nero</a> + <a href="https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html" target="_blank" rel="noopener noreferrer">Revo2 Touch</a></span>, and <span style="white-space: nowrap"><a href="https://franka.de/" target="_blank" rel="noopener noreferrer">Bi-Franka</a> + <a href="https://robotiq.com/products/adaptive-grippers" target="_blank" rel="noopener noreferrer">Robotiq gripper</a></span>.</li>
                     </ul>
                   </div>
                   <div class="infrastructure-photos">
@@ -475,7 +456,7 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                   <h3>POSTECH &rarr; KAIST</h3>
                   <ul class="experience-details">
                     <li>Led the purchase and setup of GPU servers and storage/NAS systems at POSTECH and KAIST.</li>
-                    <li>Led the purchase of a <a href="https://franka.de/franka-research-3" target="_blank" rel="noopener noreferrer">Franka Research 3</a> and a <a href="https://wego-robotics.com/robot/AGILEX_MOBILE_ALOHA_ver2_detail.php" target="_blank" rel="noopener noreferrer">Mobile ALOHA</a>.</li>
+                    <li>Led the purchase of a <a href="https://franka.de/franka-research-3" target="_blank" rel="noopener noreferrer">Franka Research&nbsp;3</a> and a <a href="https://wego-robotics.com/robot/AGILEX_MOBILE_ALOHA_ver2_detail.php" target="_blank" rel="noopener noreferrer">Mobile ALOHA</a>.</li>
                   </ul>
                 </div>
               </div>
@@ -508,156 +489,6 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
                 <video id="kist-demo-image" poster="images/kist-block-stacking-poster-v2.webp" src="videos/kist-block-stacking.mp4" preload="none" muted playsinline loop aria-label="Franka Research 3 stacking blocks at KIST" width="252" height="448" controls></video>
               </div>
             </section>
-          </div>
-
-          <div id="tab-music" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-music" hidden>
-            <header class="section-heading">
-              <h2>Music</h2>
-            </header>
-            <table class="music-table" role="presentation"><tbody>
-              <tr>
-                <td>
-                  <span class="papertitle">No Time for Caution</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=2o9KfyPqQzY" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/2o9KfyPqQzY?enablejsapi=1" title="No Time for Caution - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Can You Hear The Music</span><br>
-                  Ludwig Goransson<br>
-                  <a href="https://www.youtube.com/watch?v=4JZ-o3iAJv4" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/4JZ-o3iAJv4?enablejsapi=1" title="Can You Hear The Music - Ludwig Goransson" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Time</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=c56t7upa8Bk" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/c56t7upa8Bk?enablejsapi=1" title="Time - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">We Have to Go</span><br>
-                  Steve Jablonsky<br>
-                  <a href="https://www.youtube.com/watch?v=pKdLmGkQpwo" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/pKdLmGkQpwo?enablejsapi=1" title="We Have to Go - Steve Jablonsky" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Cloud Atlas End Title</span><br>
-                  Tom Tykwer, MDR Rundfunkchor, MDR Sinfonieorchester<br>
-                  <a href="https://www.youtube.com/watch?v=s-0cf7rIxAQ" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/s-0cf7rIxAQ?enablejsapi=1" title="Cloud Atlas End Title - Tom Tykwer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Tears in the Rain</span><br>
-                  Hans Zimmer, Benjamin Wallfisch<br>
-                  <a href="https://www.youtube.com/watch?v=by2pM_0Sf8c" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/by2pM_0Sf8c?enablejsapi=1" title="Tears in the Rain - Hans Zimmer, Benjamin Wallfisch" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Seven Worlds One Planet Suite</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=oijMSha-Vmo" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/oijMSha-Vmo?enablejsapi=1" title="Seven Worlds One Planet Suite - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Contact - End Credits</span><br>
-                  Alan Silvestri<br>
-                  <a href="https://www.youtube.com/watch?v=T1cChXYe9to" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/T1cChXYe9to?enablejsapi=1" title="Contact - End Credits - Alan Silvestri" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Transformation (End Titles)</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=6dSrMWFbJEg" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/6dSrMWFbJEg?enablejsapi=1" title="Transformation (End Titles) - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Leaving Caladan</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=z_ip4GUa5qg" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/z_ip4GUa5qg?enablejsapi=1" title="Leaving Caladan - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">You Don't Have To</span><br>
-                  Kris Bowers<br>
-                  <a href="https://www.youtube.com/watch?v=lVYkiCTtcyM" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/lVYkiCTtcyM?enablejsapi=1" title="You Don't Have To - Kris Bowers" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">F1</span><br>
-                  Hans Zimmer<br>
-                  <a href="https://www.youtube.com/watch?v=YhX_Woa3kVA" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/YhX_Woa3kVA?enablejsapi=1" title="F1 - Hans Zimmer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="papertitle">Believe in the Hail Mary</span><br>
-                  Daniel Pemberton<br>
-                  <a href="https://www.youtube.com/watch?v=NOQEYegc54E&amp;list=OLAK5uy_kMy9QIuqA_fT22siK5k6AdcxOKnv2HBH0&amp;index=37" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </td>
-                <td>
-                  <iframe class="music-embed" src="https://www.youtube-nocookie.com/embed/NOQEYegc54E?enablejsapi=1" title="Believe in the Hail Mary - Daniel Pemberton" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </td>
-              </tr>
-            </tbody></table>
           </div>
 
           <div id="tab-photo" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-photo" hidden>
@@ -741,6 +572,16 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
           </div>
 
     </main>
+    <footer>
+      <details class="crew-credit">
+        <summary>Credits</summary>
+        <small>
+          <span>Inspired by Carl Sagan’s <cite>Pale Blue Dot</cite></span>
+          <span>and Christopher Nolan’s <cite>Interstellar</cite>.</span>
+          <span>Background photo: NASA/JPL-Caltech.</span>
+        </small>
+      </details>
+    </footer>
     <template id="clip-toolbar">
       <div class="clip-controls" role="group">
         <button type="button" class="clip-play" aria-label="Play">
@@ -755,6 +596,11 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
     </template>
     <script>
       (function() {
+        const credits = document.querySelector('.crew-credit');
+        credits.addEventListener('toggle', () => {
+          if (credits.open) credits.scrollIntoView({ block: 'nearest' });
+        });
+
         const profileFrame = document.querySelector('.profile-frame');
         const profileButton = document.querySelector('.profile-photo-button');
         const profileCaption = document.getElementById('profile-caption');
@@ -803,14 +649,6 @@ Self-Supervised Collaborative Distillation: Enhancing Lighting Robustness and 3D
 
         function activateTab(targetId, options) {
           const opts = options || {};
-          const music = document.getElementById('tab-music');
-          if (targetId !== music.id && !music.hidden) {
-            music.querySelectorAll('iframe').forEach(frame => {
-              frame.contentWindow?.postMessage(JSON.stringify({
-                event: 'command', func: 'pauseVideo', args: []
-              }), 'https://www.youtube-nocookie.com');
-            });
-          }
           buttons.forEach((button) => {
             const active = button.dataset.tabTarget === targetId;
             button.classList.toggle('is-active', active);

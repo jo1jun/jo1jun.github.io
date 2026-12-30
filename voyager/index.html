@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    document.documentElement.className = 'script afar';
+    // The page goes to the scene in its address by itself. Safari would come back there again and again.
+    if (location.hash) try { history.replaceState(location.hash.slice(1), '', location.pathname + location.search); } catch { /* A closed frame has no address of its own. */ }
+  </script>
+  <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Further, Together | Wonjun Jo</title>
+  <link rel="icon" href="../images/favicon.png?v=20261224-8" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../images/earth-icon.png" sizes="192x192">
+  <link rel="preload" as="image" href="scenes/voyager-sky.webp?v=20261230-12" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="scenes/earth-dawn.webp?v=20261230-12"
+        imagesrcset="scenes/earth-dawn-small.webp?v=20261230-12 896w, scenes/earth-dawn.webp?v=20261230-12 2048w"
+        imagesizes="(orientation: portrait) max(57svh, min(100vw, 68svh)), min(61vw, 100svh)">
+  <link rel="stylesheet" href="journey.css?v=20261230-12">
+  <script defer blocking="render" src="journey.js?v=20261230-12" onerror="document.documentElement.className = ''"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="drag" viewBox="0 0 24 24">
+      <path d="M7.5 7 2.5 12l5 5M16.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="info" viewBox="0 0 24 24">
+      <path d="M12 11.2v5.4M12 7.6v.1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+    </symbol>
+    <!-- Adapted from "music" in Feather, Copyright (c) 2013-2023 Cole Bemis, MIT License. Its text is in black-hole.js. -->
+    <symbol id="note" viewBox="0 0 24 24">
+      <path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <section id="vision" aria-labelledby="vision-title" tabindex="-1">
+      <header class="mast">
+        <a class="home" href="../index.html" aria-label="Back to Wonjun Jo’s homepage">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> Wonjun Jo
+        </a>
+      </header>
+      <!-- The page begins with the Pale Blue Dot, Voyager 1, 14 February 1990, NASA/JPL-Caltech, new version of 2020.
+           Its dot is a layer of its own. Then comes Earth, turning.
+           Land and the Antarctic ice sheet and ice shelves from Blue Marble Next Generation, May 2004,
+           Reto Stöckli, NASA Earth Observatory. Clouds, the colour of the sea and an estimate of the Arctic sea ice
+           from ten views on 31 May 2023, NASA EPIC Team / NOAA DSCOVR.
+           https://epic.gsfc.nasa.gov/?date=2023-05-31
+           Night lights from Black Marble 2016 (Suomi NPP VIIRS), NASA Earth Observatory.
+           The low sun, the glow of the air, cloud motion, clouds beyond the southern horizon,
+           Antarctic sea ice, aurora, lightning and colours of the lights are simulated. The stills show the first frame. -->
+      <div class="backdrop">
+        <div class="globe"><img src="scenes/earth-dawn.webp?v=20261230-12"
+          srcset="scenes/earth-dawn-small.webp?v=20261230-12 896w, scenes/earth-dawn.webp?v=20261230-12 2048w"
+          sizes="(orientation: portrait) max(57svh, min(100vw, 68svh)), min(61vw, 100svh)"
+          fetchpriority="high" width="2048" height="2048" alt="Earth at dusk over East Asia, made from NASA satellite images. City lights shine in Korea and Japan."></div>
+      </div>
+      <div class="words">
+        <div class="copy">
+          <h1 id="vision-title">Further, Together</h1>
+          <a class="music" aria-label="Play music" title="Play music" href="https://music.apple.com/playlist/wonjun-jo/pl.u-vxy6kE3t46Vldq">
+            <svg class="icon" aria-hidden="true"><use href="#note"/></svg>
+          </a>
+        </div>
+        <a class="descend" href="#ice" aria-label="Next scene">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <details>
+          <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+          <p><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noreferrer">Earth:&nbsp;NASA&nbsp;Earth&nbsp;Observatory</a>, <a href="https://epic.gsfc.nasa.gov/?date=2023-05-31" target="_blank" rel="noreferrer">NASA&nbsp;EPIC&nbsp;Team</a>. <a href="https://science.nasa.gov/photojournal/pale-blue-dot-revisited/" target="_blank" rel="noreferrer">Pale&nbsp;Blue&nbsp;Dot:&nbsp;NASA/JPL-Caltech</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-label="Where people can hardly go">
+      <div class="slides">
+        <figure id="ice" tabindex="-1" style="--wide: 50% 50%; --tall: 50% 50%; background: #7d808c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/ice-tall-960.avif?v=20261230-12 960w, scenes/ice-tall-1440.avif?v=20261230-12 1440w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/ice-1920.avif?v=20261230-12 1920w, scenes/ice-2560.avif?v=20261230-12 2560w, scenes/ice-3840.avif?v=20261230-12 3840w, scenes/ice-5120.avif?v=20261230-12 5120w">
+            <img src="scenes/ice.webp?v=20261230-12" width="1920" height="1080" alt="Dark veins of volcanic ash cross the white ridges and blue crevasses of Svínafellsjökull in Iceland." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://unsplash.com/photos/glaciers-surface-showing-a-complex-pattern-of-ridges-u8eyfR7o1TQ" target="_blank" rel="noreferrer">Svínafellsjökull, Iceland. Photo:&nbsp;Joseph Corl</a></p>
+          </details></figcaption>
+        </figure>
+        <figure id="volcano" tabindex="-1" style="--wide: 50% 50%; --tall: 50% 40%; background: #4b413c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/volcano-tall-960.avif?v=20261230-12 960w, scenes/volcano-tall-1440.avif?v=20261230-12 1440w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/volcano-1920.avif?v=20261230-12 1920w, scenes/volcano-2560.avif?v=20261230-12 2560w, scenes/volcano-3840.avif?v=20261230-12 3840w, scenes/volcano-5120.avif?v=20261230-12 5120w">
+            <img src="scenes/volcano.webp?v=20261230-12" width="1920" height="1080" alt="Golden fountains of lava burst from a long crack on Mauna Loa under a tall cloud of smoke. A river of lava runs across the black ground." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://www.usgs.gov/media/images/mauna-loa-fissure-eruption-and-lava-flow" target="_blank" rel="noreferrer">Mauna Loa, Hawaii. Photo:&nbsp;L.&nbsp;Gallant, U.S. Geological Survey</a></p>
+          </details></figcaption>
+        </figure>
+        <figure id="deep" tabindex="-1" style="--wide: 40% 50%; --tall: 50% 50%; background: #24323c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/deep-tall-960.avif?v=20261230-12 960w, scenes/deep-tall-1306.avif?v=20261230-12 1306w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/deep-1920.avif?v=20261230-12 1920w, scenes/deep-2560.avif?v=20261230-12 2560w, scenes/deep-3840.avif?v=20261230-12 3840w, scenes/deep-4256.avif?v=20261230-12 4256w">
+            <img src="scenes/deep.webp?v=20261230-12" width="1920" height="1080" alt="Dark smoke rises from a crown of rock on the floor of the Pacific Ocean. Small particles drift around it like stars." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://interactiveoceans.washington.edu/r1638_00029-elguapo/" target="_blank" rel="noreferrer">El Guapo, Pacific Ocean. Photo:&nbsp;NSF-OOI/UW/CSSF</a></p>
+          </details></figcaption>
+        </figure>
+      </div>
+      <nav class="places" aria-label="Where people can hardly go">
+        <a href="#ice" aria-label="Ice"></a>
+        <a href="#volcano" aria-label="Volcano"></a>
+        <a href="#deep" aria-label="Deep sea"></a>
+      </nav>
+      <button class="step back" type="button" aria-label="Previous picture"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="step" type="button" aria-label="Next picture"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+
+    <section aria-label="Beyond Earth">
+      <div class="slides">
+        <figure id="station" tabindex="-1" style="--wide: 50% 50%; --tall: 50% 40%; background: #48484c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/station-tall-960.avif?v=20261230-12 960w, scenes/station-tall-1440.avif?v=20261230-12 1440w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/station-1920.avif?v=20261230-12 1920w, scenes/station-2560.avif?v=20261230-12 2560w, scenes/station-3840.avif?v=20261230-12 3840w, scenes/station-5120.avif?v=20261230-12 5120w">
+            <img src="scenes/station.webp?v=20261230-12" width="1920" height="1080" alt="The International Space Station floats above the white clouds and the blue edge of the Earth." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://images.nasa.gov/details/iss066e081189" target="_blank" rel="noreferrer">International Space Station. Photo:&nbsp;NASA</a></p>
+          </details></figcaption>
+        </figure>
+        <figure id="moon" tabindex="-1" style="--wide: 50% 50%; --tall: 50% 50%; background: #30343c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/moon-tall-960.avif?v=20261230-12 960w, scenes/moon-tall-1440.avif?v=20261230-12 1440w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/moon-1920.avif?v=20261230-12 1920w, scenes/moon-2560.avif?v=20261230-12 2560w, scenes/moon-3840.avif?v=20261230-12 3840w, scenes/moon-5120.avif?v=20261230-12 5120w">
+            <img src="scenes/moon.webp?v=20261230-12" width="1920" height="1080" alt="Shadows fill the craters across the grey ground of the Moon, up to the horizon under a dark sky." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://images.nasa.gov/details/art002e012673" target="_blank" rel="noreferrer">Moon. Photo:&nbsp;NASA</a></p>
+          </details></figcaption>
+        </figure>
+        <figure id="mars" tabindex="-1" style="--wide: 50% 20%; --tall: 50% 25%; background: #63442c">
+          <picture>
+            <source type="image/avif" media="(max-aspect-ratio: 2/3)" sizes="max(100vw, 100vh * 9 / 19.5)" srcset="scenes/mars-tall-960.avif?v=20261230-12 960w, scenes/mars-tall-1440.avif?v=20261230-12 1440w">
+            <source type="image/avif" sizes="max(100vw, 100vh * 16 / 9)" srcset="scenes/mars-1920.avif?v=20261230-12 1920w, scenes/mars-2560.avif?v=20261230-12 2560w, scenes/mars-3840.avif?v=20261230-12 3840w, scenes/mars-5120.avif?v=20261230-12 5120w">
+            <img src="scenes/mars.webp?v=20261230-12" width="1920" height="1080" alt="A plain of red dust and flat stones in Jezero Crater on Mars, with the hills of its rim on the horizon." loading="lazy" decoding="async" draggable="false">
+          </picture>
+          <figcaption><details>
+            <summary aria-label="Credits" title="Credits"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></summary>
+            <p><a href="https://science.nasa.gov/photojournal/mastcam-zs-360-degree-view-of-van-zyl-overlook/" target="_blank" rel="noreferrer">Mars. Photo:&nbsp;NASA/JPL-Caltech/ASU/MSSS</a></p>
+          </details></figcaption>
+        </figure>
+      </div>
+      <nav class="places" aria-label="Beyond Earth">
+        <a href="#station" aria-label="Space Station"></a>
+        <a href="#moon" aria-label="Moon"></a>
+        <a href="#mars" aria-label="Mars"></a>
+      </nav>
+      <button class="step back" type="button" aria-label="Previous picture"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="step" type="button" aria-label="Next picture"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+
+    <section id="beyond" aria-labelledby="next" tabindex="-1">
+      <div class="backdrop">
+        <picture>
+          <source media="(max-aspect-ratio: 69/100)" srcset="scenes/black-hole-tall.webp?v=20261230-12" width="1206" height="2622">
+          <img src="scenes/black-hole.webp?v=20261230-12" width="2560" height="1440" alt="A computer-made view of a black hole. A bright disk of gas crosses its shadow, and light bends into arcs above and below it." loading="lazy" draggable="false">
+        </picture>
+      </div>
+      <div class="words">
+        <div class="ask">
+          <div>
+            <h2 id="next">What’s next?</h2>
+          </div>
+        </div>
+        <div class="leave">
+          <p class="hint" aria-hidden="true"><svg class="icon"><use href="#drag"/></svg></p>
+          <a class="return-earth" href="#vision" draggable="false">Back to Earth</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="tune" type="button" aria-label="Music player" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#note"/></svg>
+  </button>
+  <div class="player away"></div>
+</body>
+</html>
