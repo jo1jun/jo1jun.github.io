@@ -39,14 +39,14 @@
     return { set(ready, visible) { near = ready; seen = visible; update(); }, get scene() { return scene; }, get opening() { return opening; } };
   }
   const earth = live(async saved => {
-    const { openEarth } = await import('./earth.js?v=20261230-12');
+    const { openEarth } = await import('./earth.js?v=20261230-14');
     await moving;
     return openEarth(vision, saved, atRest);
   });
-  const hole = live(async () => (await import('./black-hole.js?v=20261230-12')).openHole(beyond, atRest));
+  const hole = live(async () => (await import('./black-hole.js?v=20261230-14')).openHole(beyond, atRest));
 
   // Where the page is, in scenes. What comes next gets ready when this one has settled.
-  let level = -1, rest = 0, since = 0, later, parked = false, leaving = false;
+  let level = -1, rest = 0, since = 0, later, parked = false, leaving = false, departing = false;
   let finger = false, calm, tries = 0;
   // While the page slides nothing is opened, closed or started. Safari would turn back to the scene it came from.
   let resting = true;
@@ -111,6 +111,7 @@
       later = setTimeout(look, 1300);
     }
     if (still) rest = now;
+    else beyond.classList.remove('here');               // while the page slides the view sinks no further
     const settled = performance.now() - since > 1200;
     vision.classList.toggle('here', at < .99);
     beyond.classList.toggle('reached', at > last - .99);
@@ -142,7 +143,7 @@
   const slowly = safari && !touch;
   root.classList.add('guided');
   function go(there) {
-    if (!there) return;
+    if (!there || departing) return;
     const i = scenes.findIndex(scene => scene.contains(there)), row = rows[i - 1];
     fence(scenes);
     aim = there === row ? row.now() : there;
@@ -162,7 +163,7 @@
   // The focus comes along when what has it goes out of sight. So Tab and Enter belong to the scene in view.
   function follow() {
     const has = document.activeElement, place = has?.closest('figure, section');
-    if (has === document.body || place && !place.contains(aim)) aim.focus({ preventScroll: true });
+    if (has === document.body || place && !place.contains(aim)) aim?.focus({ preventScroll: true });
   }
   // Tab leads into the next picture. The browser would bring only a part of it into view.
   main.addEventListener('focusin', ({ target }) => {
@@ -214,10 +215,11 @@
     });
     row.turned();
   }
-  // There is no way back from the black hole. Left alone the view sinks into it, and whoever scrolls falls at once.
+  // Left alone the view sinks into the black hole, and a wheel or a key that leads further down falls at once.
+  // Upwards the page turns as everywhere, until the fall has begun.
   // Inside it is dark, and out of the dark comes Earth.
   const way = beyond.querySelector('.return-earth'), ask = beyond.querySelector('.ask');
-  const caught = () => beyond.classList.contains('caught');
+  const caught = () => beyond.classList.contains('caught') && here() === beyond;
   async function leave(event) {
     // Readers who asked for less motion get a plain jump.
     if (held(event) || reduced.matches || level !== last) return;
@@ -228,11 +230,13 @@
     await atRest();
     if (level !== last) { leaving = false; return; }
     beyond.classList.add('leaving');
+    for (const scene of scenes) scene.inert = scene !== beyond;      // Tab would lead back into a picture
     const enter = hole.scene?.enter;
     const fallen = enter ? enter() : beyond.animate({ opacity: [1, 0] }, { duration: 700, easing: 'ease-in', fill: 'forwards' }).finished.then(fade => { setTimeout(() => fade.cancel(), 300); return true; });
     fallen.then(done => {
       leaving = false;
       beyond.classList.remove('leaving');
+      for (const scene of scenes) scene.inert = false;
       if (!done || level !== last) return;
       aim = vision;
       fence(scenes);                                   // a finger on the glass may have switched off the place to stop
@@ -272,15 +276,11 @@
       : key === 'ArrowUp' || key === 'PageUp' || key === ' ' ? scenes[floor() - 1]
       : key === 'ArrowRight' ? stops[i + 1] : key === 'ArrowLeft' ? stops[i - 1]
       : key === 'Home' ? vision : key === 'End' ? beyond : undefined;
-    if (!next && !caught()) return;
-    if (caught()) {
-      if (key === 'ArrowRight' || key === 'ArrowLeft' || !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(key)) return;
-      event.preventDefault();
-      if (!event.repeat) way.click();
-      return;
-    }
+    const falls = caught() && !next && ['ArrowDown', 'PageDown', ' '].includes(key);
+    if (!next && !falls) return;
     event.preventDefault();
-    if (event.repeat) return;
+    if (event.repeat || leaving) return;
+    if (falls) return way.click();
     go(next);
     follow();
   });
@@ -293,10 +293,10 @@
   function turn() {
     const { x, y } = roll, flat = Math.abs(x) > Math.abs(y), sign = Math.sign(flat ? x : y), now = performance.now();
     Object.assign(roll, { flat, sign });
-    if (now < deaf) return;
+    if (now < deaf || leaving) return;
     turned = { flat, sign, until: now + 800 };
     const next = stops[stops.indexOf(here()) + sign];
-    if (!flat && caught()) way.click();
+    if (!flat && sign > 0 && caught()) way.click();
     else if (!flat) go(scenes[floor() + sign]);
     else if (next?.parentNode === here().parentNode) go(next);
   }
@@ -347,8 +347,28 @@
   // distance shrinks by the same factor in equal times, more slowly at both ends.
   const DOT = [.59476, .51974], SHAPE = 1200 / 1187;   // Earth in the photograph, and its width by its height
   const FLIGHT = 3400, STEPS = 140;
+  const smooth = t => t * t * (3 - 2 * t), fade = (a, b, x) => 1 - smooth(Math.min(1, Math.max(0, Math.log(x / a) / Math.log(b / a))));
+  // Small copies of the picture stand in while it is small. The smaller, the brighter, like a light far away.
+  // The live Earth needs none.
+  function copies(add) {
+    let source = photo;
+    for (const [size, bright, a, b] of [[256, .15, 110, 190], [64, .5, 18, 34], [16, .9, 5, 9]]) {
+      const copy = document.createElement('canvas'), g = copy.getContext('2d');
+      copy.width = copy.height = size;
+      g.arc(size / 2, size / 2, .385 * size, 0, 7);     // the corners of the picture would show in the light around
+      g.clip();
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(source, 0, 0, size, size);
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = bright;
+      g.drawImage(source, 0, 0, size, size);
+      source = copy;
+      add(copy, size, now => fade(a, b, now));
+    }
+  }
   let distant = false;                                 // on the way from the photograph the live Earth waits until one can see it turn
   let moving;                                          // opening it holds the page up, so the first movement is on its way before
+  let arrive;                                          // ends the flight at once
   // dark: out of the black hole. There the dot is all one sees, and it comes closer at once.
   function comeFromAfar(dot, dark) {
     const far = document.createElement('div'), sky = new Image(), light = document.createElement('i');
@@ -368,6 +388,7 @@
     async function land(event) {
       if (signal.aborted) return;
       end.abort();
+      arrive = undefined;
       clearTimeout(waking);
       // The touch that ended it does nothing else.
       if (event?.type === 'pointerdown' && +getComputedStyle(texts[0]).opacity < .5) {
@@ -405,6 +426,7 @@
       arrival?.cancel();
       far.remove();
     }
+    arrive = land;
     const width = root.clientWidth, on = (type, act) => addEventListener(type, act, { signal, passive: true, capture: true });
     on('pagehide', land);
     on('pointerdown', event => { if (performance.now() > deaf) land(event); });
@@ -467,7 +489,6 @@
       // To Voyager's camera Earth was .12 of a pixel in a picture of 800. The photograph dissolves before it gets coarse.
       // Meanwhile the dot comes to its place.
       const tiny = .00015 * cover, depth = Math.log(full / tiny), large = Math.max(1620, cover) / cover, gone = 7 * large;
-      const smooth = t => t * t * (3 - 2 * t), fade = (a, b, x) => 1 - smooth(Math.min(1, Math.max(0, Math.log(x / a) / Math.log(b / a))));
       const path = Array.from({ length: STEPS + 1 }, (_, i) => {
         const t = i / STEPS, near = Math.exp(depth * (dark ? 1 - .66 * (1 - t) ** 2 : smooth(t ** 1.35))), turn = 1 - fade(1, gone, near);
         return { near, now: tiny * near, x: from.x + (to.x - from.x) * turn, y: from.y + (to.y - from.y) * turn };
@@ -524,26 +545,13 @@
       }
       move(sky, skyAt);
       move(light, lightAt);
-      // Small copies of the picture stand in while it is small. The smaller, the brighter, like a light far away.
-      // The live Earth needs none.
-      let source = photo;
-      for (const [size, bright, a, b] of alive ? [] : [[256, .15, 110, 190], [64, .5, 18, 34], [16, .9, 5, 9]]) {
-        const copy = document.createElement('canvas'), g = copy.getContext('2d');
-        copy.width = copy.height = size;
-        g.arc(size / 2, size / 2, .385 * size, 0, 7);     // the corners of the picture would show in the light around
-        g.clip();
-        g.imageSmoothingQuality = 'high';
-        g.drawImage(source, 0, 0, size, size);
-        g.globalCompositeOperation = 'lighter';
-        g.globalAlpha = bright;
-        g.drawImage(source, 0, 0, size, size);
-        source = copy;
+      if (!alive) copies((copy, size, shown) => {
         light.before(copy);
         move(copy, ({ now, x, y }) => {
           const s = now / size / .748;
-          return place(x - size / 2 - .00184 * size * s, y - size / 2, s, fade(a, b, now));
+          return place(x - size / 2 - .00184 * size * s, y - size / 2, s, shown(now));
         });
-      }
+      });
       const arrival = move(globe, ({ now, x, y }) => place(x - middle.x - off * now / full, y - middle.y, now / full));
       if (dark) moves.push(globe.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease-out' }));
       for (const text of texts) {
@@ -559,6 +567,203 @@
     }
     fly().catch(() => land({}));
   }
+
+  // The way back to the homepage is the way here in the other direction. The view moves away from Earth
+  // until it is the pale blue dot, in the homepage's own sky and at its place there. Then that page opens.
+  const home = vision.querySelector('.home');
+  let around, ahead;                                   // what one sees around Earth then, and the homepage's part of it
+  function surround() {
+    if (around) return around;
+    around = document.createElement('div');
+    around.className = 'far';
+    around.setAttribute('aria-hidden', 'true');
+    vision.querySelector('.backdrop').after(around);
+    return around;
+  }
+  function pane(...content) {
+    const layer = document.createElement('div');
+    layer.style.cssText = 'position: absolute; inset: 0 auto 0 0; padding: 0; will-change: transform, opacity; opacity: 0';
+    layer.append(...content);
+    return layer;
+  }
+  function homeSky() {
+    if (ahead) return ahead;
+    const far = surround(), host = document.createElement('div');
+    host.style.inset = 0;
+    return ahead = (async () => {
+      const page = new DOMParser().parseFromString(await (await fetch(home.href)).text(), 'text/html');
+      const sheet = page.querySelector('link[rel="stylesheet"]'), sky = page.querySelector('.sky-backdrop'), top = page.querySelector('.top-hero');
+      for (const item of [sheet, ...sky.querySelectorAll('*')]) for (const name of ['href', 'src', 'srcset']) if (item.hasAttribute(name)) {
+        item.setAttribute(name, item.getAttribute(name).replace(/[^\s,]+\.\w+[^\s,]*/g, path => new URL(path, home.href)));
+      }
+      top.style.viewTransitionName = 'none';
+      top.firstElementChild.removeAttribute('href');
+      const layers = [pane(sky), pane(top)];
+      for (const layer of layers) layer.className = page.body.className;
+      layers[1].style.background = 'none';
+      host.attachShadow({ mode: 'open' }).append(sheet, ...layers);
+      const styled = new Promise((done, fail) => Object.assign(sheet, { onload: done, onerror: fail }));
+      far.append(host);
+      await styled;
+      return { host, layers, photo: sky.querySelector('img'), dot: top.firstElementChild };
+    })().catch(() => {
+      host.remove();
+      if (around === far) ahead = undefined;           // the next press asks again
+    });
+  }
+  for (const type of ['pointerenter', 'pointerdown', 'focus']) home.addEventListener(type, () => { if (!reduced.matches && !departing) homeSky(); });
+
+  function depart() {
+    const texts = [vision.querySelector('.words'), vision.querySelector('.mast'), player, tune], began = performance.now(), across = root.clientWidth;
+    const form = () => [root.clientWidth, globe.offsetLeft, globe.offsetTop, globe.offsetWidth, globe.offsetHeight].join(), before = form();
+    const moves = [], end = new AbortController(), { signal } = end, travel = 2900;
+    const move = (item, frames, options) => { const animation = item.animate(frames, { duration: travel, fill: 'both', ...options }); moves.push(animation); return animation; };
+    const visit = () => { location.href = home.href; };
+    let opened, late;
+    // Everything here again as it was. seen: while somebody looks at it
+    function stay(seen) {
+      if (signal.aborted) return;
+      end.abort();
+      clearTimeout(late);
+      // What is still in its place fades on from where it is.
+      const items = [globe, ...texts], shown = items.map(item => +getComputedStyle(item).opacity);
+      if (new DOMMatrix(getComputedStyle(globe).transform).a < .99) shown[0] = 0;
+      for (const animation of moves) animation.cancel();
+      around?.remove();
+      around = ahead = undefined;
+      globe.style.transformOrigin = '';
+      root.classList.remove('departing');
+      document.body.inert = false;
+      home.focus({ preventScroll: true });
+      departing = false;
+      if (!resting) release();
+      if (seen) items.forEach((item, i) => item.animate([{ opacity: shown[i], offset: 0 }], { duration: 450, easing: 'ease-out' }));
+    }
+    function open() {
+      if (opened) return;
+      opened = true;
+      visit();
+      late = setTimeout(stay, 6000, true);             // the homepage did not come. Like behind any link, it still can
+    }
+    departing = document.body.inert = true;            // nothing else can be pressed or turned over meanwhile
+    root.classList.add('departing');
+    const on = (type, act) => addEventListener(type, event => { if (!signal.aborted) act(event); }, { signal, capture: true });
+    // The page can come back out of the back-forward cache, and it must be whole then.
+    on('pagehide', () => stay());
+    // Somebody in a hurry goes on at once. The second press of a double click does not count.
+    const hurry = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat && performance.now() - began > 500) open();
+    };
+    on('click', hurry);
+    on('keydown', event => {
+      if (event.key === 'Escape') stay(true);
+      else if ((event.key === 'Enter' || event.key === ' ') && !held(event)) hurry(event);
+    });
+    const cut = seen => {
+      const asked = opened;
+      stay(seen);
+      if (!asked) visit();
+    };
+    on('resize', () => { if (form() !== before) cut(true); });            // in another window the dot would miss its place
+    reduced.addEventListener('change', () => cut(), { signal });
+
+    async function fly() {
+      // Earth can still be on its way here. It comes to its place first.
+      await arrive?.({ type: 'click' });
+      await Promise.all(globe.getAnimations().map(({ finished }) => finished.catch(() => {})));
+      if (signal.aborted) return;
+      for (const text of texts) move(text, { opacity: 0 }, { duration: 350, easing: 'ease-out' });
+      let made = await Promise.race([homeSky(), wait(350)]);
+      if (signal.aborted) return;
+
+      // The homepage's scrollbar can take a part of its width, and on a phone on its side it keeps clear of the camera.
+      const far = surround();
+      far.style.overflow = 'scroll';
+      far.style.padding = '0 env(safe-area-inset-right) 0 env(safe-area-inset-left)';
+      const [left, right] = ['paddingLeft', 'paddingRight'].map(side => parseFloat(getComputedStyle(far)[side]) || 0), width = far.clientWidth - left - right;
+      far.style.overflow = far.style.padding = '';
+      // The place of the dot by the style sheet there, or by the homepage itself when it is here in time.
+      const inner = across - left - right, [low, share, top] = inner > 700 ? [280, .34, 440] : [200, .52, 260], high = Math.min(top, Math.max(low, share * inner));
+      let dot = { x: left + .59477 * width, y: .5197 * high - 20 }, span, glow;                             // span: how wide the photograph is
+      if (made) {
+        for (const layer of made.layers) {
+          layer.style.left = left + 'px';
+          layer.style.width = width + 'px';
+          if (left || right) layer.style.setProperty('--sky', high + 'px');
+        }
+        const at = made.dot.getBoundingClientRect();
+        dot = { x: at.left + at.width / 2, y: at.top + at.height / 2 };
+        span = made.photo.offsetWidth;
+      }
+      // Below its photograph the homepage stretches the sky, behind the card. In a tall window that would be seen.
+      // There, and without the homepage, the photograph itself covers the window, as on the way here.
+      if (!made || root.clientHeight > across) {
+        const cover = Math.max(dot.x / DOT[0], (across - dot.x) / (1 - DOT[0]), dot.y / DOT[1] * SHAPE, (root.clientHeight - dot.y) / (1 - DOT[1]) * SHAPE);
+        const sky = new Image();
+        sky.src = document.querySelector('link[href*="voyager-sky"]').href;
+        sky.style.cssText = `position: absolute; width: ${cover}px; height: ${cover / SHAPE}px; left: ${dot.x - left - DOT[0] * cover}px; top: ${dot.y - DOT[1] * cover / SHAPE}px`;
+        if (!made) {
+          made = { layers: [pane(), pane()] };
+          made.layers[0].style.left = left + 'px';
+          const host = document.createElement('div');
+          host.style.inset = 0;
+          host.append(...made.layers);
+          far.append(host);
+        }
+        made.layers[0].replaceChildren(sky);
+        made.photo = sky;
+        span = cover;
+        glow = Math.max(2.6, .0022 * cover);           // the light of the dot
+      }
+      // One camera draws back, with the dot as the point where all lines meet. The distance grows by the same factor in equal times.
+      const box = globe.getBoundingClientRect(), side = (getComputedStyle(photo).objectFit === 'cover' ? Math.max : Math.min)(box.width, box.height);
+      const middle = { x: box.left + box.width / 2 - dot.x, y: box.top + box.height / 2 - dot.y };
+      const tiny = .00015 * span, depth = Math.log(.748 * side / tiny);
+      const path = Array.from({ length: STEPS + 1 }, (_, i) => Math.exp(depth * smooth(1 - i / STEPS)));    // how much nearer than the homepage
+      globe.style.transformOrigin = `${dot.x - box.left}px ${dot.y - box.top}px`;
+      earth.scene?.leave();
+      move(globe, path.map(near => ({ transform: `scale(${near / path[0]})` }))).finished.then(open, () => {});
+      far.style.opacity = 1;
+      const above = far.firstChild;                    // the smaller copies lie on the larger ones, and all below the sky
+      if (!globe.classList.contains('live')) copies((copy, size, shown) => {
+        above.before(copy);
+        move(copy, path.map(near => {
+          const s = tiny * near / size / .748, x = dot.x + middle.x * near / path[0], y = dot.y + middle.y * near / path[0];
+          return { transform: `translate(${x - size / 2}px, ${y - size / 2}px) scale(${s})`, opacity: shown(tiny * near) };
+        }));
+      });
+      if (glow) {
+        const spark = document.createElement('i'), half = 1.805 * glow;
+        spark.style.width = spark.style.height = 2 * half + 'px';
+        far.append(spark);
+        move(spark, path.map(near => ({
+          transform: `translate(${dot.x + middle.x * near / path[0] - half}px, ${dot.y + middle.y * near / path[0] - half}px) scale(${Math.hypot(1, tiny * near / glow)})`,
+          opacity: fade(.8 * glow, 2.2 * glow, tiny * near)
+        })));
+      }
+      const [sky, light] = made.layers, large = Math.max(1, 1000 / span);
+      const stretch = Math.max((across - dot.x) / (left + width - dot.x), dot.x / (dot.x - left));      // no empty strips at the sides
+      sky.style.transformOrigin = `${dot.x - left}px ${dot.y}px`;
+      move(sky, path.map(near => ({ transform: `scale(${near * stretch}, ${near})`, opacity: fade(1.5 * large, 24 * large, near) })));
+      move(light, path.map(near => ({ transform: `translate(${middle.x * near / path[0]}px, ${middle.y * near / path[0]}px)`, opacity: fade(2.2, 6.5, tiny * near) })));
+      made.photo.style.visibility = 'hidden';
+      if (await made.photo.decode().then(() => signal.aborted, () => true)) return;
+      made.photo.style.visibility = '';
+      move(made.photo, [{ opacity: 0, offset: 0 }], { duration: 300, easing: 'ease-out' });
+    }
+    fly().catch(() => {
+      if (!signal.aborted) cut(true);
+    });
+  }
+  home.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || held(event) || reduced.matches || departing) return;
+    // While a scene is turned over, without a picture of Earth, or in an older browser, it is a link like any other.
+    if (here() !== vision || main.scrollTop > 4 || !globe.classList.contains('live') && !photo.naturalWidth || !('inert' in home)) return;
+    event.preventDefault();
+    depart();
+  });
 
   // Music for the trip, in Apple's own player. Nothing loads from Apple until it is
   // asked for, and only the player's own button starts it. The player folds away

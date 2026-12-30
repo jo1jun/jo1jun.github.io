@@ -22,7 +22,7 @@ export function turning(section, signal, accepts, start, move, finish) {
     }
     if (!h.moving && h.id === 'finger' && angle === undefined) {
       if (Math.hypot(dx,dy)<6) return;
-      if (Math.abs(dy)>=Math.abs(dx) && !section.classList.contains('caught')) { hand = null; panning = true; return; }
+      if (Math.abs(dy)>=Math.abs(dx) && !(dy<0 && section.classList.contains('caught'))) { hand = null; panning = true; return; }
     }
     if (h.id === 'finger' && angle === undefined && e.cancelable) e.preventDefault();
     if (!dx && !dy) return;

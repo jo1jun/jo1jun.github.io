@@ -247,6 +247,16 @@ body {
   .sky-backdrop::after { background-size: 100% 950%; }
 }
 
+/* In a wide window one photograph covers everything, so the sunbeam runs through to the lower edge. */
+@media screen and (min-aspect-ratio: 1/1) {
+  .sky {
+    width: max(100%, (100vh - var(--earth-y)) * 2.105, var(--earth-y) * 1.95);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sky-backdrop::before, .sky-backdrop::after { content: none; }
+}
+
 /* Preserve the light along the original sunbeam through Earth. */
 @supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
   .sky::after {
@@ -368,9 +378,13 @@ body {
   /* Only the sky should magnify on the way to Earth. */
   .homepage .page-shell { view-transition-name: profile-card; }
   .top-hero { view-transition-name: orbit-controls; }
-  /* Restore the homepage immediately when going back. */
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
-  ::view-transition-old(*) { display: none; }
+  /* On the way back the last picture of the other page gives way softly. */
+  ::view-transition-group(*), ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root) { z-index: 1; animation: soften .6s ease-in-out both; }
+  ::view-transition-new(*) { animation: soften .6s ease-in-out reverse both; }
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(*) { mix-blend-mode: normal; }
+  @keyframes soften { to { opacity: 0; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

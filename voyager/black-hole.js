@@ -1,4 +1,4 @@
-import { turning } from './turn.js?v=20261227-18';
+import { turning } from './turn.js?v=20261230-14';
 // A black hole drawn live. Every pixel follows its ray of light around the hole
 // and through the glowing gas, so the picture is right from any side. The look
 // and the first view follow the ray tracing model (James, von
@@ -1018,8 +1018,8 @@ function around({ from, time, swing }, share) {
   return view;
 }
 
-// The last scene: a drag turns the view, the hole draws the camera in, and leaving
-// falls into it.
+// The last scene: a drag turns the view, the hole draws the camera in, and going on
+// downwards falls into it.
 // atRest: resolves when the page does not slide. Before that nothing changes in it.
 export async function openHole(section, atRest) {
   const words = section.querySelector('.ask'), box = words.firstElementChild;
@@ -1102,12 +1102,12 @@ export async function openHole(section, atRest) {
         section.classList.remove('drifting');
       }
     }
-    // Nobody can stay here. The camera falls freely, slowly at first and then faster and faster. A hand only delays it.
+    // Nobody can stay for ever. The camera falls freely, slowly at first and then faster and faster. A hand only delays it.
     // It waits for whoever has enlarged the page. They would arrive at an Earth that is cut off at both sides.
     if (!calm.matches && (fall || section.classList.contains('here'))) {
       if (!caught) {
         section.classList.toggle('caught', caught = true);
-        section.scrollIntoView({ behavior: 'instant' });         // the last pixel, which being caught would leave out
+        if (!pressed.size) section.scrollIntoView({ behavior: 'instant' });         // the last pixel, which the fall would leave out
       }
       const want = fall?.quick ? LINGER / DROP : fall ? 1 : window.visualViewport?.scale > 1.1 ? 0 : hold || pressed.size || now < resume ? .25 : 1;
       pull += (want - pull) * (1 - Math.exp(-step * (fall?.quick ? 2.4 : .6)));
@@ -1184,6 +1184,16 @@ export async function openHole(section, atRest) {
     const clock = origin + running(elapsed, .4);
     write();
     draw({ ...closer(view), width: Math.max(2, Math.round(wide * scale)), height: Math.max(2, Math.round(high * scale)), radius: radius * scale, time: clock, fleck: Math.max(.62, .44 * scale), share: still > 1 ? Math.min(1, Math.max(.55, 1.15 - 2 * near)) : 1, cells: [Math.ceil(wide * whole / 4), Math.ceil(high * whole / 4)] });
+  }
+
+  function begin() {
+    orbit = wasBusy = undefined;
+    origin = STILL;
+    elapsed = resume = busyUntil = pull = still = 0;
+    near = 1;
+    canvas.style.opacity = box.style.opacity = '';
+    view = { ...pose(HOME.azimuth, HOME.elevation), distance: HOME.distance };
+    section.classList.remove('turned', 'drifting');
   }
 
   function settle(arrived) {
@@ -1327,13 +1337,7 @@ export async function openHole(section, atRest) {
     // It goes on from the picture of the first view, which is on screen already.
     show() {
       if (request || fall) return;
-      orbit = wasBusy = undefined;
-      origin = STILL;
-      elapsed = resume = busyUntil = pull = 0;
-      near = 1;
-      canvas.style.opacity = '';
-      view = { ...pose(HOME.azimuth, HOME.elevation), distance: HOME.distance };
-      section.classList.remove('turned', 'drifting');
+      begin();
       wake();
     },
     hide() {
@@ -1346,6 +1350,9 @@ export async function openHole(section, atRest) {
       caught = false;
       section.classList.remove('drifting', 'caught', 'falling');
       settle(false);
+      if (signal.aborted) return;
+      begin();                                         // whoever comes back finds the first view again
+      paint();
     },
     // Resolves in the dark, with the whole view inside the shadow,
     // or with false when the scene is closed on the way there.

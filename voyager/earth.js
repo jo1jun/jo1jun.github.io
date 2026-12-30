@@ -4,7 +4,7 @@
 // the cloud cover beyond the southern horizon are estimates. Distances
 // are in Earth radii, with x right, y up and z towards the camera.
 
-import { turning } from './turn.js?v=20261227-18';
+import { turning } from './turn.js?v=20261230-14';
 
 const SIZE = 2048;                             // of the still, in pixels
 const MIDDLE = [1027.76 / SIZE, 1023.82 / SIZE], RADIUS = 766 / SIZE; // of the globe in it
@@ -685,9 +685,9 @@ export async function openEarth(section, saved, atRest) {
   let hold = false, pace = 0;                  // the still picture begins to turn softly
   let size, view, radius, dense;
   let fine = 1, gaps = [], before = 0;         // share of the pixels drawn
-  // On the way here Earth is small. less: how many times fewer pixels per side the canvas has then. gain: how much
-  // brighter it is. rich: pixels of the full canvas for each pixel of the screen.
-  let coming = false, less = 1, gain = 1, rich = 1;
+  // On the way here and back to the homepage Earth is small. less: how many times fewer pixels per side the canvas
+  // has then. gain: how much brighter it is. rich: pixels of the full canvas for each pixel of the screen.
+  let coming = false, going = false, less = 1, gain = 1, rich = 1;
 
   // Round both edges like a replaced image, including a cropped portrait.
   const zoomed = () => window.visualViewport?.scale > 1.1 ? 2 : 1;
@@ -719,12 +719,13 @@ export async function openEarth(section, saved, atRest) {
   function approach() {
     const share = Math.min(1, new DOMMatrix(getComputedStyle(globe).transform).a), was = less;
     coming = share < 1;
+    if (coming) going = false;
     less = coming ? 2 ** Math.max(0, Math.min(5, Math.floor(8 * Math.log2(rich / share / 1.8)) / 8)) : 1;    // small steps, so it stays equally sharp
     gain = coming ? 1 + 4.6 / radius * (1 / Math.max(share, .005) - 1) : 1;
     if (less !== was) fit();
   }
   function paint() {
-    if (coming) approach();
+    if (coming || going) approach();
     if (dense !== (devicePixelRatio || 1) * zoomed()) fit();
     made.draw({ size, view, spin: x, tilt: 0, noon: NOON, time: clock, hand: matrix(hand), gain });
   }
@@ -821,6 +822,7 @@ export async function openEarth(section, saved, atRest) {
       pace = 0;
       wake();
     },
+    leave() { going = true; },
     hide() {
       active = false;
       cancel();

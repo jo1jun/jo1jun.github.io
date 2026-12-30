@@ -119,13 +119,13 @@ h1 { font-size: clamp(48px, min(4.8vw, 13svh), 140px); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) { .live.here .hint .icon { animation: nudge 2.4s 1.2s ease-in-out 3; } }
 @keyframes nudge { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 
-/* A hand turns both. A finger that starts up or down turns the page, except at the black hole: it lets nobody go. */
+/* A hand turns both. A finger that starts up or down turns the page. During the fall nothing does. */
 .live { cursor: grab; user-select: none; -webkit-user-select: none; }
 .live, .live :is(.ask, .reach) { touch-action: pan-y pinch-zoom; }
 .live.turning, .live.turning .ask { cursor: grabbing; }
 .globe.live img, .live picture { visibility: hidden; transition: visibility 0s .8s; }
-#beyond.caught, #beyond.caught :is(.ask, .reach) { touch-action: pinch-zoom; }
-main:has(#beyond.caught) { overflow: hidden; }
+#beyond.leaving, #beyond.leaving :is(.ask, .reach) { touch-action: pinch-zoom; }
+main:has(#beyond.leaving) { overflow: hidden; }
 .landing main { touch-action: pinch-zoom; }  /* a stroke meant for the black hole turns no page */
 #beyond:is(.turning, .drifting) .ask, #beyond.leaving :is(.ask, .leave) { opacity: 0; transition: opacity .2s; }
 #beyond.falling .leave { opacity: 0; transition: opacity 1.4s; }
@@ -201,6 +201,7 @@ main:has(#beyond.caught) { overflow: hidden; }
 /* The flight out of Voyager's photograph, and out of the black hole. */
 @media (prefers-reduced-motion: no-preference) {
   .afar :is(.globe, .words, .mast) { opacity: 0; }
+  .departing main { overflow: hidden; }
   .far { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; }
   .far > * { position: absolute; top: 0; left: 0; will-change: transform, opacity; }
   .far img { transform-origin: 0 0; }
