@@ -288,6 +288,11 @@ body {
 }
 
 .earth-link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   position: absolute;
   z-index: 1;
   display: grid;
@@ -376,7 +381,11 @@ body {
 .earth-link:focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Only the sky should magnify on the way to Earth. */
+  .earth-link.pulse::after { animation: earth-pulse .72s ease-out; }
+  @keyframes earth-pulse {
+    0% { opacity: .95; transform: scale(.48); }
+    100% { opacity: 0; transform: scale(1.4); }
+  }
   .homepage .page-shell { view-transition-name: profile-card; }
   .top-hero { view-transition-name: orbit-controls; }
   /* On the way back the last picture of the other page gives way softly. */

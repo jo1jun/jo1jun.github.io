@@ -11,19 +11,16 @@
   let radius, originX, originY, reach, rise, ceiling, floor, bounds;
   let render, loading, lastDraw = 0, spin = -.6, pitch = -.2, yaw = .5;
 
-  // Hand off the center of the photographed dot, not the edge the visitor
-  // tapped. Keep ordinary navigation, including opening in a new tab.
-  earth.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey || reduced.matches) return;
-    const dot = earth.getBoundingClientRect();
-    try {
-      sessionStorage.setItem('earth-departure', JSON.stringify({
-        x: (dot.left + dot.width / 2) / sky.clientWidth,
-        y: (dot.top + dot.height / 2) / sky.clientHeight,
-        time: Date.now()
-      }));
-    } catch { /* The link still works with storage disabled. */ }
+  earth.addEventListener('click', () => {
+    if (reduced.matches) return;
+    earth.classList.remove('pulse');
+    void earth.offsetWidth;
+    earth.classList.add('pulse');
+  });
+  const finish = () => earth.classList.remove('pulse');
+  earth.addEventListener('animationend', finish);
+  earth.addEventListener('animationcancel', event => {
+    if (event.animationName === 'earth-pulse' && reduced.matches) finish();
   });
 
   function fallback() {
