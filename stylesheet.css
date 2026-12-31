@@ -184,23 +184,28 @@ body {
   --earth-x: 59.477%;
   --earth-y: calc(var(--sky) * .5197 - 20px);
   padding-top: var(--sky);
-  background: #142033;
+  background: #fff;
 }
 
-/* Scale the original about Earth. Its link and the ship share the anchor. */
+/* Keep the photograph, pointer target and flight path anchored on Earth. */
 .sky-backdrop {
-  --photo-scale: .7;
+  --photo-width: max(75vw, calc(var(--earth-y) * 2.12));
   --sky-detail: url('images/pale-blue-dot-clean.avif');
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  background: #142033;
+  --sky-fade: linear-gradient(to bottom,
+    #000 var(--earth-y), #000f 28%, #000d 42%, #0008 60%, #0003 76%, transparent 90%);
+  -webkit-mask-image: var(--sky-fade);
+  mask-image: var(--sky-fade);
 }
 .sky {
   position: absolute;
   top: var(--earth-y);
   left: var(--earth-x);
-  width: calc(100% * var(--photo-scale));
+  width: var(--photo-width);
   transform: translate(-59.477%, -51.974%);
   --edge-mask: linear-gradient(90deg, transparent, black 18% 82%, transparent);
   -webkit-mask-image: var(--edge-mask);
@@ -208,54 +213,31 @@ body {
 }
 .sky-photo { display: block; width: 100%; height: auto; }
 
-/* Extend the existing sky at the sides and below the header, without
-   stretching the foreground photograph or repeating the dot. */
+/* Continue the sky under the feathered edges without duplicating Earth. */
 .sky-backdrop::before, .sky-backdrop::after {
   content: "";
   position: absolute;
+  width: 100%;
   background: var(--sky-detail) center / 100% 100% no-repeat;
-  filter: contrast(1.16) saturate(1.36);
+  filter: contrast(1.10) saturate(1.17);
 }
 .sky-backdrop::before {
   top: var(--earth-y);
-  width: 100%;
-  aspect-ratio: 5230 / calc(5175 * var(--photo-scale));
+  height: calc(var(--photo-width) * .98948);
   transform: translateY(-50.681%);
 }
 .sky-backdrop::after {
-  inset: calc(var(--earth-y) + 20vw * var(--photo-scale)) 0 0;
-  min-height: calc(29vw * var(--photo-scale));
+  top: calc(var(--earth-y) + var(--photo-width) * .265);
+  height: max(100%, var(--photo-width));
   background-position: bottom;
-  background-size: 100% 344%;
-  -webkit-mask-image: linear-gradient(transparent, black 5vw);
-  mask-image: linear-gradient(transparent, black 5vw);
+  background-size: 100% 445%;
+  --blend: linear-gradient(transparent, black calc(var(--photo-width) * .17));
+  -webkit-mask-image: var(--blend);
+  mask-image: var(--blend);
 }
-/* Taller screens stretch this layer further. Start it nearer the brightness
-   of the photograph where they meet, or a band shows across the sky. */
 @media (max-aspect-ratio: 1/1) {
-  .sky-backdrop::after { background-size: 100% 392%; }
-}
-@media (max-width: 700px) {
-  .sky-backdrop::after {
-    top: calc(var(--sky) - 36px);
-    background-size: 100% 540%;
-  }
-}
-@media (max-width: 480px) {
-  .sky-backdrop::after { background-size: 100% 680%; }
-}
-@media (max-width: 350px) {
-  .sky-backdrop::after { background-size: 100% 950%; }
-}
-
-/* In a wide window one photograph covers everything, so the sunbeam runs through to the lower edge. */
-@media screen and (min-aspect-ratio: 1/1) {
-  .sky {
-    width: max(100%, (100vh - var(--earth-y)) * 2.105, var(--earth-y) * 1.95);
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .sky-backdrop::before, .sky-backdrop::after { content: none; }
+  .sky-backdrop { --photo-width: max(56vw, calc(var(--earth-y) * 2.12)); }
+  .sky-backdrop::after { background-size: 100% 536%; }
 }
 
 /* Preserve the light along the original sunbeam through Earth. */
@@ -270,7 +252,7 @@ body {
     transform: translate(-59.552%, -50.681%);
     background: var(--sky-detail) center / 100% 100% no-repeat;
     opacity: .8;
-    filter: contrast(1.2) saturate(1.48);
+    filter: contrast(1.10) saturate(1.17);
     --beam-mask: linear-gradient(99.2deg,
       #000 55%, #0009 56.9%, #0002 58.2%, #0009 59.5%, #000 61.4%);
     -webkit-mask-image: var(--beam-mask);
@@ -517,9 +499,6 @@ body {
 .crew-credit summary:focus-visible { outline: 2px solid currentColor; }
 .crew-credit small { display: block; font-size: inherit; }
 .crew-credit span { display: inline-block; }
-@media (max-height: 470px) {
-  .crew-credit { color: #f6f8fb; text-shadow: 0 1px 3px #142033; }
-}
 
 .intro-table,
 .entry-table,
@@ -1206,8 +1185,8 @@ span.highlight {
   padding: 24px;
   box-sizing: border-box;
   background:
-    linear-gradient(rgba(7, 22, 48, 0.72), rgba(7, 22, 48, 0.82)),
-    url('images/personal-hero.webp') center / cover no-repeat;
+    linear-gradient(transparent 20%, #ffffff80 58%, #fff 94%),
+    url('images/pale-blue-dot-2600.webp') 59.477% 80% / cover no-repeat;
 }
 
 .error-card {

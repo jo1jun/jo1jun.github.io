@@ -13,17 +13,25 @@ async function main() {
   }
   const family = font ? '"Social Card"' : 'Arial';
   const [background, portrait] = await Promise.all([
-    loadImage(resolve(root, 'images/personal-hero.webp')),
+    loadImage(resolve(root, 'images/pale-blue-dot-2020.jpg')),
     loadImage(resolve(root, 'images/profile.webp')),
   ]);
   const canvas = createCanvas(1200, 630);
   const ctx = canvas.getContext('2d');
 
-  // Match the homepage's cover crop and vertical position (40%).
+  // Anchor the NASA/JPL-Caltech photograph on Earth, clear of the portrait.
   const scale = Math.max(canvas.width / background.width, canvas.height / background.height);
   const width = background.width * scale;
   const height = background.height * scale;
-  ctx.drawImage(background, (canvas.width - width) / 2, (canvas.height - height) * 0.4, width, height);
+  const x = canvas.width * .59477, y = canvas.height * .415;
+  ctx.drawImage(background, x - .59477 * width, y - .51974 * height, width, height);
+  const glow = ctx.createRadialGradient(x, y, 0, x, y, 15);
+  glow.addColorStop(0, '#f4fbff');
+  glow.addColorStop(.12, '#d4edffb0');
+  glow.addColorStop(.34, '#a3dfff4a');
+  glow.addColorStop(1, '#97d8ff00');
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - 15, y - 15, 30, 30);
 
   // Darken only the background, before adding the unmodified portrait.
   const shade = ctx.createLinearGradient(0, 0, 850, 0);
@@ -73,7 +81,7 @@ async function main() {
       verified++;
     }
   }
-  const destination = resolve(root, 'images/og-card-v6.jpg');
+  const destination = resolve(root, 'images/og-card-v8.jpg');
   await writeFile(destination, await canvas.encode('jpeg', 96));
   console.log(`Saved ${destination} (1200 x 630); ${verified} portrait pixels verified before JPEG encoding.`);
 }
